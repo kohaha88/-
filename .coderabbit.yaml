@@ -1,0 +1,13 @@
+language: ja-JP
+reviews:
+  profile: assertive
+  request_changes_workflow: false
+  auto_review:
+    enabled: true
+    drafts: false
+  path_instructions:
+    - path: "index.html"
+      instructions: |
+        高校生活シミュレーターの回帰不具合を優先する。既存セーブ互換性、起動・再開、週間イベント0〜7件、イベントID重複、日付・学年・NPC状態の整合性を確認する。根拠のある指摘を日本語で報告し、無関係な大規模リファクタリングは提案しない。
+chat:
+  auto_reply: true
