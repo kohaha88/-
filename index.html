@@ -1667,6 +1667,57 @@ regE857(28,()=>econ857().values[2]>=60,eSay857('高額な買い物は少し時�
 regE857(29,()=>econ857().general+econ857().target>0,eSay857('貯金と今の楽しみのバランスを考えた'));
 regE857(30,()=>econ857().values[5]>=55&&freeMoney857()>=3000,eSay857('余裕があっても今は使わないことにした'));
 
+
+// phase 3: purchases and durable possessions
+const goods857=[
+['earphone','ワイヤレスイヤホン',6000,6,'デジタル','通学中に音楽を聴いた'],
+['shoes','新しい靴',6000,4,'衣類','新しい靴で外出した'],
+['book','参考書一式',5000,5,'学業','参考書を使って復習した'],
+['hobby','趣味の道具',8000,7,'趣味','趣味の道具を使って過ごした'],
+['bag','通学バッグ',5000,4,'衣類','通学バッグの中身を整理した'],
+['coat','防寒着',7000,4,'衣類','防寒着を着て外出した'],
+['camera','デジタルカメラ',24000,7,'趣味','身近な風景を撮影した'],
+['game','家庭用ゲームソフト',6000,3,'趣味','購入したゲームを楽しんだ'],
+['club','部活動用具',6000,7,'部活動','自分の用具で練習した'],
+['battery','モバイルバッテリー',3000,6,'デジタル','外出先で充電した']
+];
+const possessions857=()=>econ857().items??={};
+const owned857=g=>possessions857()[g[0]];
+const usable857=g=>owned857(g)?.state==='使用可能';
+const goodsOK857=g=>g[0]==='club'?active61():g[0]==='coat'?[10,11,12,1,2,3].includes(date857().getMonth()+1):g[0]==='camera'?!!life64().hobbies['写真']:true;
+const shop857=(id,ok,run,cool=12)=>register734('shop857:'+id,'経済','経済',tax712['経済'][0],14,ok,run,cool);
+function buy857(g,goal=false,family=false){
+ let e=econ857(),cost=price835(g[2],g[3]),h=econEnsure835().house;
+ if(family){if(h.savings<cost||h.balance<0)return ['購入を見送った','支出なし'];h.savings-=cost;h.expense+=cost;h.balance-=cost;let x=h.history.at(-1);if(x){x.expense=h.expense;x.savings=h.savings;}e.transactions.push({week,day:day66(),amount:-cost,label:g[1],category:g[4],payer:'家族'});}
+ else {if(goal){if(e.target+freeMoney857()<cost)return ['価格を確認して購入を延期した','支出なし'];let release=Math.min(e.target,cost);e.target-=release;if(!cash63(-cost,g[1])){e.target+=release;return ['購入を見送った','支出なし'];}e.general+=e.target;e.target=0;e.goal=null;adjustE857(2,2);}else{if(!willingness857(cost,g[4])){recordE857('購入見送り',cost,g[4]);return [g[1]+'の購入を見送った','支出なし'];}if(!cash63(-cost,g[1]))return ['購入を見送った','支出なし'];}let x=e.transactions.at(-1);if(x)x.category=g[4];}
+ let prior=owned857(g);possessions857()[g[0]]={name:g[1],category:g[4],cost,week,state:'使用可能',uses:0,lastUse:week,payer:family?'家族':'本人',replacements:(prior?.replacements||0)+(prior?1:0)};
+ recordE857('購入',cost,g[4],family?'家族':'本人');return [g[1]+'を購入した',family?'家族負担 '+cost+'円':'所持金 -'+cost+'円'];
+}
+for(const g of goods857){
+ shop857(g[0]+':buy',()=>goodsOK857(g)&&!owned857(g)&&econ857().goal?.name!==g[1]&&freeMoney857()>=price835(g[2],g[3]),()=>buy857(g),20);
+ shop857(g[0]+':use',()=>usable857(g)&&goodsOK857(g),()=>{let x=owned857(g);x.uses++;x.lastUse=week;return [g[5],'変化なし'];},6);
+ shop857(g[0]+':care',()=>usable857(g)&&owned857(g).uses>=2,()=>[g[1]+'を手入れした','変化なし'],16);
+ shop857(g[0]+':regret',()=>usable857(g)&&week-owned857(g).week>=3&&owned857(g).uses===0,()=>{adjustE857(0,2);return [g[1]+'を買ったもののあまり使っていないと気づいた','変化なし'];},24);
+ shop857(g[0]+':loss',()=>usable857(g)&&week-owned857(g).week>=12&&g[0]!=='book'&&g[0]!=='game',()=>{owned857(g).state='紛失';return [g[1]+'が見当たらなくなった','変化なし'];},48);
+ shop857(g[0]+':wear',()=>usable857(g)&&week-owned857(g).week>=20&&owned857(g).uses>=2,()=>{owned857(g).state='劣化・故障';return [g[1]+'が傷んで使いにくくなった','変化なし'];},48);
+ shop857(g[0]+':replace',()=>owned857(g)&&!usable857(g)&&goodsOK857(g)&&freeMoney857()>=price835(g[2],g[3]),()=>buy857(g),24);
+}
+const goalRule857=byId('v734:econ857:03');
+goalRule857.run=()=>{let e=econ857(),pool=goods857.filter(g=>goodsOK857(g)&&!usable857(g));if(!pool.length)return ['今は欲しいものが見つからなかった','変化なし'];let g=pick(pool);e.goal={id:g[0],name:g[1],cost:price835(g[2],g[3]),week};recordE857('購入目標');return [g[1]+'のために貯金を考えた','変化なし'];};
+const achieve857=byId('v734:econ857:05');
+achieve857.ok=()=>{let e=econ857(),g=goods857.find(g=>g[0]===e.goal?.id||g[1]===e.goal?.name);return !!g&&!usable857(g)&&goodsOK857(g)&&e.target>=e.goal.cost&&e.target+freeMoney857()>=price835(g[2],g[3]);};
+achieve857.run=()=>{let e=econ857(),g=goods857.find(g=>g[0]===e.goal?.id||g[1]===e.goal?.name);return buy857(g,true);};
+const familyRule857=byId('v734:econ857:20');
+familyRule857.ok=()=>family857().length&&!usable857(goods857[2])&&econEnsure835().house.balance>=0&&econEnsure835().house.savings>=price835(goods857[2][2],5);
+familyRule857.run=()=>buy857(goods857[2],false,true);
+// Link legacy durable purchases without charging twice.
+for(const [i,id] of [[1,'book'],[8,'club'],[9,'coat']]){if(i===9)continue;let r=byId('v63:spend'+i),old=r.run,g=goods857.find(x=>x[0]===id);r.run=()=>{let before=p.money,result=old();if(p.money<before&&!usable857(g)){possessions857()[id]={name:i===1?'参考書':'部活動用具',category:g[4],cost:before-p.money,week,state:'使用可能',uses:0,lastUse:week,payer:'本人',replacements:0};}return result;};}
+// phase 4: read-only economy application
+const drawOld857=drawEco63;
+drawEco63=function(){drawOld857();let e=econ857();reconcile857();let el=$('menuContent60'),section=document.createElement('section'),money=n=>Number(n||0).toLocaleString()+'円',month=dateAt().getMonth(),year=dateAt().getFullYear(),inMonth=x=>{let d=new Date(2027,3,5+x.week*7+(x.day||0));return d.getMonth()===month&&d.getFullYear()===year;},tx=e.transactions.filter(inMonth),personal=tx.filter(x=>x.payer==='本人'),sum=(a)=>a.reduce((s,x)=>s+x.amount,0),cats={};for(let x of personal.filter(x=>x.amount<0))cats[x.category]=(cats[x.category]||0)-x.amount;
+ section.innerHTML='<h3>個人資産の内訳</h3><p>総資産 '+money(p.money)+'</p><p>自由資金 '+money(freeMoney857())+' ／ 一般貯蓄 '+money(e.general)+' ／ 目的別貯蓄 '+money(e.target)+'</p><h3>今月の収支（拡張記録）</h3><p>本人収入 '+money(sum(personal.filter(x=>x.amount>0)))+' ／ 本人支出 '+money(-sum(personal.filter(x=>x.amount<0)))+'</p><p>家族負担 '+money(-sum(tx.filter(x=>x.payer==='家族'&&x.amount<0)))+'</p><h3>支出内訳</h3>'+ (Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<p>'+esc(k)+' '+money(v)+'</p>').join('')||'<p>記録なし</p>')+'<h3>購入目標</h3>'+(e.goal?'<p>'+esc(e.goal.name)+' '+money(e.target)+' / '+money(e.goal.cost)+'</p><progress max="'+Math.max(1,e.goal.cost)+'" value="'+e.target+'"></progress>':'<p>現在の目標なし</p>')+'<h3>所持品</h3>'+(Object.values(possessions857()).map(x=>'<p>'+esc(x.name)+' ／ '+esc(x.state)+' ／ '+money(x.cost)+' ／ '+esc(x.payer)+'負担 ／ 使用 '+x.uses+'回</p>').join('')||'<p>記録された所持品なし</p>')+'<details><summary>金銭感覚</summary>'+['節約意識','衝動性','計画性','趣味への投資意欲','交際費への積極性','金銭的不安','物欲','他者への寛容性'].map((k,i)=>'<p>'+k+' '+e.values[i]+'<progress max="100" value="'+e.values[i]+'"></progress></p>').join('')+'</details><details><summary>分類別取引履歴</summary>'+e.transactions.slice(-60).reverse().map(x=>'<p>第'+(x.week+1)+'週 '+esc(x.label)+' ／ '+esc(x.category)+' ／ '+esc(x.payer)+' '+money(x.amount)+'</p>').join('')+'</details><details><summary>経済判断履歴</summary>'+e.decisions.slice(-30).reverse().map(x=>'<p>第'+(x.week+1)+'週 '+esc(x.kind)+' '+(x.amount?money(x.amount):'')+'</p>').join('')+'</details>';el.append(section);
+};
+
 for(let b of $('intro').querySelectorAll('button'))if(b.textContent==='前回の続き')b.onclick=resume42;
 $('start').onclick=init;last=performance.now();requestAnimationFrame(tick);
 </script></html>
