@@ -32,8 +32,8 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Run independent lives
         env:
-          POPULATION: ${{ inputs.population || '10' }}
-          FIRST_SEED: ${{ inputs.seed || '0' }}
+          POPULATION: ${{ inputs.population || (github.event_name == 'push' && contains(github.event.head_commit.message, '[audit-100]') && '100') || '10' }}
+          FIRST_SEED: ${{ inputs.seed || (github.event_name == 'push' && contains(github.event.head_commit.message, '[audit-100]') && '10') || '0' }}
         run: node tests/audit.mjs "$POPULATION" "$FIRST_SEED"
       - uses: actions/upload-artifact@v4
         if: always()
