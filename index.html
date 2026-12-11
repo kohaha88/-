@@ -2349,7 +2349,7 @@ function profile0911(){
  const label=s.reputation==='普通科'?'一般的な校風':s.reputation==='商業・工業系'?'専門教育重視':s.reputation;
  const familyRows=people.filter(a=>a.role==='家族'&&a.resident732).map(a=>{let g=z.guardians.find(x=>x.id===a.id);return '<p>'+names(a.name)+'（'+esc(a.relation)+'）'+(g?'・'+esc(g.policy):'')+'</p>'}).join('');
  const experience=[z.prior.study>=65?'学習に取り組んできた。':z.prior.study<35?'学習経験は少なめ。':'学習経験は一般的。',z.prior.sport>=65?'運動経験が豊富。':z.prior.sport<35?'運動経験は少なめ。':'',z.prior.creative>=65?'創作活動に親しんできた。':''].join('');
- let state=stateHTML(snapshot()).replace('家庭・生活：','所持金・健康：').replace('学校生活：'+esc(p.club),'学校生活：入学前（部活動未所属）').replace(/ ／ (中心的|交友が広い|中間層|孤立傾向|周辺層)(?=<\/summary>)/,'');
+ let state=stateHTML(snapshot()).replace('家庭・生活：','所持金・健康：').replace('学校生活：'+esc(p.club),'学校生活：入学前（部活動未所属）').replace(/ ／ (中心的|交友が広い|中間層|孤立傾向|少人数中心)(?=<\/summary>)/,'');
  let el=$('profile');el.innerHTML='<p>'+esc(s.name)+' ／ '+esc(s.department)+' ／ '+esc(s.gender)+' ／ 1年'+p.classNo+'組（'+(classmates60().length+1)+'人）</p><h2>今回の主人公</h2><p>'+names(p.name)+'（15歳・'+esc(p.sex)+'）</p><p>性格：'+esc(p.traits.join('・'))+'／学校の特色：'+esc(label)+'</p>'+state+'<p>校内での立ち位置は入学後の交流で形成されます。</p><h2>家庭・生活環境</h2><p>'+esc(z.kind)+'／'+(z.econ<30?'家計に余裕がない':z.econ>75?'経済的に余裕がある':'一般的な家計')+'</p>'+familyRows+'<p>'+esc(l.region)+'／'+esc(l.mode)+'・片道約'+l.minutes+'分</p><p>入学前：'+esc(experience)+'</p><button id="launch">シミュレーション開始</button>';
  $('launch').onclick=()=>{$('profile').hidden=true;$('game').hidden=false;$('controls').hidden=false;begin()};
  p.initialAudit0911.commute={mode:l.mode,minutes:l.minutes,region:l.region};
