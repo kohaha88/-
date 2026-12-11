@@ -1744,6 +1744,43 @@ async function skipLife88(){
  finally{skipping88=false;panel.remove();closeEnding67();overlay744().hidden=true;draw80();paused=true;last=performance.now();controlKey='';render();save42();}
 }
 
+
+// beta 0.8.8 phase 2: January–March seasonal events
+const season888=(id,cat,ok,run)=>register734('season888:'+String(id).padStart(2,'0'),cat,cat,tax712[cat][0],16,()=>date857().getMonth()+1===1+Math.floor((id-1)/10)&&ok(),run,48);
+const days888=(a,b)=>n857()>=a&&n857()<=b;
+const school888=()=>school()&&!holiday54(date857());
+const val888=()=>days888(14,14)&&!recent857(/バレンタイン.*(?:渡した|受け取った|普段どおり)/,2);
+season888(1,'家庭',()=>days888(1,7)&&family857().length,with857(family857,'正月料理の思い出を聞いた'));
+season888(2,'経済',()=>days888(1,12)&&p.money>=500&&recent857(/お年玉/,3),say857('お年玉をすぐ使わず何に使うか考えた'));
+season888(3,'季節・天候',()=>days888(1,7)&&outdoor856(),say857('正月の静かな通学路を散歩した'));
+season888(4,'学校生活',()=>days888(8,17)&&school888(),say857('久しぶりに学校の時間割を確認した'));
+season888(5,'友情',()=>days888(8,20)&&school888()&&friends856().length,with857(friends856,'休み中に変わったことを聞いた'));
+season888(6,'部活動',()=>days888(4,18)&&active61(),say857('年明けの練習で体の動きや感覚を確かめた'));
+season888(7,'健康',()=>cold857()&&school888(),say857('冷たい空気で手がかじかみ文字を書きづらかった'));
+season888(8,'進路',()=>grade()===3&&college857()&&days888(8,25),say857('受験当日の交通経路と所要時間を調べた'));
+season888(9,'学業',()=>grade()<3&&school888()&&days888(15,31),say857('昨年のノートから理解が曖昧な箇所を探した'));
+season888(10,'青春・心境',()=>days888(20,31),say857('新年になっても日常は少しずつしか変わらないと感じた'));
+season888(11,'恋愛',()=>days888(1,13)&&(partner857()||eligible51(p.crush)),say857('バレンタインに気持ちを伝えるか迷った'));
+season888(12,'恋愛',()=>val888()&&partner857()&&p.money>=300,()=>{if(!cash63(300,'バレンタインの贈り物'))return ['贈り物を見送った','支出なし'];return friendEvent856(p.partner,'バレンタインの贈り物を渡した',5)});
+season888(13,'友情',()=>val888()&&friends856().length,with857(friends856,'バレンタインに友人から小さな贈り物を受け取った'));
+season888(14,'青春・心境',val888,say857('バレンタインを普段どおり過ごした'));
+season888(15,'進路',()=>grade()===3&&college857()&&days888(1,25),say857('受験に備えて会場での過ごし方を確認した'));
+season888(16,'友情',()=>grade()===3&&school888()&&friends856().length,with857(friends856,'受験の話を避けていつもどおり雑談した'));
+season888(17,'学業',()=>grade()<3&&school888()&&days888(10,28),say857('学年末試験に備えて苦手な単元を整理した'));
+season888(18,'部活動',()=>active61()&&cold857(),say857('冬の練習で準備運動を念入りに行った'));
+season888(19,'季節・天候',()=>days888(15,29)&&outdoor856(),say857('夕方の明るさに春が近いと感じた'));
+season888(20,'健康',()=>cold857()&&school888(),say857('教室の乾燥が気になり水分を取った'));
+season888(21,'友情',()=>days888(14,14)&&friends856().length&&recent857(/バレンタイン.*受け取った/,6)&&p.money>=300,()=>{let e=logs.filter(l=>l.week>=week-6).flatMap(l=>l.events).find(e=>/バレンタイン.*受け取った/.test(e.title));let a=friends856().find(a=>e?.title.startsWith(a.name+'：'));if(!a||!cash63(300,'ホワイトデーのお返し'))return ['お返しの機会を逃した','支出なし'];return friendEvent856(a,'ホワイトデーのお返しを渡した',5)});
+season888(22,'部活動',()=>grade()<3&&active61()&&days888(1,24),say857('卒業する先輩から練習の工夫を聞いた'));
+season888(23,'学校生活',()=>grade()<3&&school888()&&days888(10,24),say857('来年度も同じ教室を使うのか気になった'));
+season888(24,'友情',()=>grade()<3&&school888()&&friends856().length,with857(friends856,'クラスが離れても話そうと約束した',5));
+season888(25,'学校生活',()=>school888()&&days888(15,24),say857('机やロッカーに残した私物を確認した'));
+season888(26,'青春・心境',()=>grade()===3&&days888(1,31),say857('高校生活で当たり前だった時間が終わることを実感した'));
+season888(27,'進路',()=>grade()===3&&p.goal!=='未定'&&days888(10,31),say857('卒業後に必要な手続きの一覧を作った'));
+season888(28,'部活動',()=>grade()<3&&active61()&&days888(15,31),say857('新入部員に伝える練習の基本を考えた'));
+season888(29,'家庭',()=>grade()<3&&days888(25,31)&&family857().length,with857(family857,'新年度の生活時間について相談した'));
+season888(30,'季節・天候',()=>days888(20,31)&&outdoor856(),say857('春の風を感じながらいつもの道を歩いた'));
+
 for(let b of $('intro').querySelectorAll('button'))if(b.textContent==='前回の続き')b.onclick=resume42;
 $('start').onclick=init;last=performance.now();requestAnimationFrame(tick);
 </script></html>
