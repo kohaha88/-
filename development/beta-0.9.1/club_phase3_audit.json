@@ -1,0 +1,205 @@
+{
+  "method": "mock DOM; targeted rule predicate and direct run, not random draw",
+  "results": [
+    {
+      "id": "senior_form",
+      "ok": true,
+      "result": [
+        "植松 智紀が練習の基本を実演してくれた",
+        "関係 +5／尊敬 +5"
+      ]
+    },
+    {
+      "id": "senior_note",
+      "ok": true,
+      "result": [
+        "植松 智紀から練習ノートの書き方を教わった",
+        "関係 +5／尊敬 +5"
+      ]
+    },
+    {
+      "id": "senior_fail",
+      "ok": true,
+      "result": [
+        "植松 智紀が失敗した自分に声をかけてくれた",
+        "関係 +10／尊敬 +5"
+      ]
+    },
+    {
+      "id": "senior_strict",
+      "ok": true,
+      "result": [
+        "西村 美春から準備不足を厳しく指摘された",
+        "関係 -5／尊敬 +5"
+      ]
+    },
+    {
+      "id": "senior_goal",
+      "ok": true,
+      "result": [
+        "植松 智紀と次の大会や発表の目標を話し合った",
+        "関係 +5／尊敬 +5"
+      ]
+    },
+    {
+      "id": "senior_tools",
+      "ok": true,
+      "result": [
+        "植松 智紀に道具の手入れを教わった",
+        "関係 +5／尊敬 +5"
+      ]
+    },
+    {
+      "id": "senior_model",
+      "ok": true,
+      "result": [
+        "西村 美春の練習を見て自分の課題に気づいた",
+        "関係 0／尊敬 +10"
+      ]
+    },
+    {
+      "id": "junior_intro",
+      "ok": true,
+      "result": [
+        "伊藤 いろはに活動場所と準備の手順を案内した",
+        "関係 +5／尊敬 0"
+      ]
+    },
+    {
+      "id": "junior_help",
+      "ok": true,
+      "result": [
+        "伊藤 いろはの苦手な作業に付き合った",
+        "関係 +10／尊敬 +5"
+      ]
+    },
+    {
+      "id": "junior_question",
+      "ok": true,
+      "result": [
+        "伊藤 いろはから練習方法について質問された",
+        "関係 +5／尊敬 0"
+      ]
+    },
+    {
+      "id": "junior_mistake",
+      "ok": true,
+      "result": [
+        "伊藤 いろはへの説明が伝わらず教え方を見直した",
+        "関係 -5／尊敬 0"
+      ]
+    },
+    {
+      "id": "junior_growth",
+      "ok": true,
+      "result": [
+        "伊藤 いろはが以前できなかった課題を達成した",
+        "関係 +5／尊敬 +10"
+      ]
+    },
+    {
+      "id": "junior_thanks",
+      "ok": true,
+      "result": [
+        "伊藤 いろはから以前の助言のお礼を言われた",
+        "関係 +10／尊敬 +5"
+      ]
+    },
+    {
+      "id": "conflict_plan",
+      "ok": true,
+      "result": [
+        "西村 美春と練習方針を巡って意見が割れた",
+        "関係 -10／尊敬 -5"
+      ]
+    },
+    {
+      "id": "conflict_cleanup",
+      "ok": true,
+      "result": [
+        "伊藤 いろはと片付けの分担について揉めた",
+        "関係 -5／尊敬 -5"
+      ]
+    },
+    {
+      "id": "conflict_apology",
+      "ok": true,
+      "result": [
+        "西村 美春と話し合い、以前の行き違いを解消した",
+        "関係 +10／尊敬 +5"
+      ]
+    },
+    {
+      "id": "conflict_compare",
+      "ok": true,
+      "result": [
+        "西村 美春と実力を比べられ、気まずい空気になった",
+        "関係 -5／尊敬 0"
+      ]
+    },
+    {
+      "id": "conflict_support",
+      "ok": true,
+      "result": [
+        "西村 美春と部内の不満について冷静に話し合った",
+        "関係 +5／尊敬 +5"
+      ]
+    },
+    {
+      "id": "role_leader",
+      "ok": true,
+      "result": [
+        "植松 智紀から活動の進行を任された",
+        "関係 +5／尊敬 +5"
+      ]
+    },
+    {
+      "id": "role_deputy",
+      "ok": true,
+      "result": [
+        "西村 美春と欠席者の分担を調整した",
+        "関係 +5／尊敬 0"
+      ]
+    },
+    {
+      "id": "skill_high",
+      "ok": true,
+      "result": [
+        "植松 智紀の技術を参考に練習方法を変えた",
+        "関係 +5／尊敬 +10"
+      ]
+    },
+    {
+      "id": "skill_low",
+      "ok": true,
+      "result": [
+        "伊藤 いろはと基礎課題を一緒に練習した",
+        "関係 +5／尊敬 +5"
+      ]
+    },
+    {
+      "id": "cross_walk",
+      "ok": true,
+      "result": [
+        "西村 美春と活動後に駅まで歩きながら話した",
+        "関係 +10／尊敬 0"
+      ]
+    },
+    {
+      "id": "cross_memory",
+      "ok": true,
+      "result": [
+        "西村 美春と入部した頃の思い出を語り合った",
+        "関係 +10／尊敬 +5"
+      ]
+    },
+    {
+      "id": "cross_cheer",
+      "ok": true,
+      "result": [
+        "西村 美春と互いの目標を応援し合った",
+        "関係 +5／尊敬 +5"
+      ]
+    }
+  ]
+}
