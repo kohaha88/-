@@ -2428,4 +2428,21 @@ const durableDraw092=drawEco63;drawEco63=function(){durableDraw092();let s=docum
 const maintenanceRows092=[["phone","case","スマートフォンの保護ケースを交換した",1200],["tablet","film","タブレットの保護フィルムを貼り替えた",1000],["shoes","sole","靴の中敷きを交換した",700],["bag","zip","通学バッグのファスナーを修繕した",800],["coat","clean","防寒着をクリーニングに出した",1200],["camera","clean","カメラの清掃用品を購入した",600],["earphone","tip","イヤホンのイヤーピースを交換した",500],["watch","battery","腕時計の電池を交換した",1000],["bottle","seal","水筒のパッキンを交換した",400],["umbrella","care","折り畳み傘の撥水を手入れした",300],["club","care","部活動用具の消耗部品を交換した",900],["battery","cable","充電ケーブルを交換した",800],["book","cover","参考書に保護カバーを付けた",200],["hobby","care","趣味の道具のメンテナンス用品を購入した",700]];
 for(const [id,key,title,base] of maintenanceRows092){let g=goods857.find(x=>x[0]===id);if(!g)throw Error('Unknown maintenance item '+id);shop857('maintenance092:'+id+':'+key,()=>usable857(g)&&durableCondition092(owned857(g))<=85&&freeMoney857()>=price835(base,g[3]),()=>{let x=owned857(g),cost=price835(base,g[3]);if(!cash63(-cost,g[1]+'の維持費'))return ['手入れを延期した','支出なし'];x.condition092=Math.min(100,durableCondition092(x)+15);durableState092().history.push({week,id,action:'維持',cost});return [title,'所持金 -'+cost+'円'];},24);}
 
+
+function decisionState093(){return p.decision093??={history:[],counts:{}};}
+function choose093(options,random=Math.random){let weights=options.map(o=>Math.exp(Math.max(-2,Math.min(2,o.score/35)))+.12);let x=random()*weights.reduce((a,b)=>a+b,0);for(let i=0;i<options.length;i++){x-=weights[i];if(x<0)return options[i];}return options.at(-1);}
+function axis093(i){return mind723(p).current[i]-50;}
+function value093(k){return Math.min(25,(mind723(p).values[k]||0)/4);}
+function registerDecision093(id,major,gate,build){register734('decision093:'+id,major,major,tax712[major][0],12,gate,()=>{let z=decisionState093(),opts=build();for(let o of opts)o.score+=mind723(p).mood*(o.key==='rest'||o.key==='alone'?-.5:.5);let o=choose093(opts),result=o.run();z.history.push({week,id,choice:o.key,title:result[0]});if(z.history.length>120)z.history.shift();let k=id+':'+o.key;z.counts[k]=(z.counts[k]||0)+1;return result;},6);}
+registerDecision093('study','学業',()=>school(),()=>[
+{key:'study',score:axis093(5)+value093('努力'),run:()=>{change(0,5);return ['放課後に苦手な範囲を復習した','学習'];}},
+{key:'rest',score:axis093(7)+(60-p.s[4]),run:()=>{change(4,5);return ['復習は翌日に回し、早めに休むことにした','休養'];}}]);
+registerDecision093('free','趣味',()=>!p.suspended&&p.s[4]>=35,()=>[
+{key:'new',score:axis093(4)+value093('挑戦'),run:()=>['自由時間に普段触れない分野の情報を調べた','新しい関心']},
+{key:'familiar',score:axis093(7)+value093('安定'),run:()=>['自由時間は慣れ親しんだことをして過ごした','変化なし']}]);
+registerDecision093('social','友情',()=>school()&&people.some(a=>a.role==='生徒'&&eligible51(a)&&a.bond>=15),()=>{let a=pick(people.filter(a=>a.role==='生徒'&&eligible51(a)&&a.bond>=15));return [
+{key:'talk',score:axis093(0)+value093('友情')+a.bond/4,run:()=>{bond(a,5);return [a.name+'に自分から話しかけた','関係 +5'];}},
+{key:'alone',score:-axis093(0)+axis093(7)*.5,run:()=>['休み時間は一人で過ごすことにした','変化なし']}];});
+const drawDecision093=drawMind723;drawMind723=function(){drawDecision093();let z=p.decision093,s=document.createElement('section');s.innerHTML='<h3>最近の自律的な判断</h3>'+((z?.history||[]).slice(-12).reverse().map(x=>'<p>第'+(x.week+1)+'週 '+esc(x.title)+'</p>').join('')||'<p>まだ記録はありません。</p>');$('menuContent60').append(s);};
+
 </script></html>
