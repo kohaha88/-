@@ -1,0 +1,173 @@
+{
+  "results": [
+    {
+      "max": 10,
+      "week": 155,
+      "end": "卒業",
+      "habit": {
+        "wake": 390,
+        "bed": 1489,
+        "breakfast": "ご飯",
+        "lunch": "弁当",
+        "weekend": "趣味",
+        "returnHome": 995,
+        "lastWeek": 155
+      }
+    },
+    {
+      "max": 10,
+      "week": 155,
+      "end": "卒業",
+      "habit": {
+        "wake": 394,
+        "bed": 1466,
+        "breakfast": "食べないことが多い",
+        "lunch": "学食",
+        "weekend": "自宅で休む",
+        "returnHome": 995,
+        "lastWeek": 155
+      }
+    },
+    {
+      "max": 10,
+      "week": 155,
+      "end": "卒業",
+      "habit": {
+        "wake": 402,
+        "bed": 1422,
+        "breakfast": "パン",
+        "lunch": "学食",
+        "weekend": "自宅で休む",
+        "returnHome": 976,
+        "lastWeek": 155
+      }
+    },
+    {
+      "max": 10,
+      "week": 155,
+      "end": "卒業",
+      "habit": {
+        "wake": 373,
+        "bed": 1410,
+        "breakfast": "パン",
+        "lunch": "弁当",
+        "weekend": "勉強",
+        "returnHome": 1005,
+        "lastWeek": 155
+      }
+    },
+    {
+      "max": 10,
+      "week": 155,
+      "end": "卒業",
+      "habit": {
+        "wake": 384,
+        "bed": 1484,
+        "breakfast": "パン",
+        "lunch": "弁当",
+        "weekend": "自宅で休む",
+        "returnHome": 998,
+        "lastWeek": 155
+      }
+    },
+    {
+      "max": 10,
+      "week": 155,
+      "end": "卒業",
+      "habit": {
+        "wake": 396,
+        "bed": 1371,
+        "breakfast": "パン",
+        "lunch": "購買",
+        "weekend": "友人と外出",
+        "returnHome": 985,
+        "lastWeek": 155
+      }
+    },
+    {
+      "max": 10,
+      "week": 155,
+      "end": "卒業",
+      "habit": {
+        "wake": 397,
+        "bed": 1468,
+        "breakfast": "ご飯",
+        "lunch": "弁当",
+        "weekend": "趣味",
+        "returnHome": 991,
+        "lastWeek": 155
+      }
+    },
+    {
+      "max": 9,
+      "week": 155,
+      "end": "卒業",
+      "habit": {
+        "wake": 396,
+        "bed": 1492,
+        "breakfast": "パン",
+        "lunch": "購買",
+        "weekend": "勉強",
+        "returnHome": 995,
+        "lastWeek": 155
+      }
+    },
+    {
+      "max": 10,
+      "week": 155,
+      "end": "卒業",
+      "habit": {
+        "wake": 370,
+        "bed": 1397,
+        "breakfast": "パン",
+        "lunch": "弁当",
+        "weekend": "自宅で休む",
+        "returnHome": 1009,
+        "lastWeek": 155
+      }
+    },
+    {
+      "max": 10,
+      "week": 155,
+      "end": "卒業",
+      "habit": {
+        "wake": 391,
+        "bed": 1345,
+        "breakfast": "食べないことが多い",
+        "lunch": "学食",
+        "weekend": "趣味",
+        "returnHome": 990,
+        "lastWeek": 155
+      }
+    }
+  ],
+  "actual": {
+    "v734:0904:water": 3,
+    "v734:0904:room": 6,
+    "v734:0904:weekhobby": 5,
+    "v734:0904:desk": 2,
+    "v734:0904:store": 10,
+    "v734:0904:phone": 5,
+    "v734:0904:breakfast": 1,
+    "v734:0904:weekrest": 3,
+    "v734:0904:uniform": 2,
+    "v734:0904:bus": 2,
+    "v734:0904:bag": 4,
+    "v734:0904:sleep": 4,
+    "v734:0904:rainbag": 5,
+    "v734:0904:forgot": 5,
+    "v734:0904:early": 2,
+    "v734:0904:homework": 4,
+    "v734:0904:bento": 4,
+    "v734:0904:cafe": 7,
+    "v734:0904:laundry": 4,
+    "v734:0904:park": 4,
+    "v734:0904:alarm": 1,
+    "v734:0904:toast": 1,
+    "v734:0904:library": 1,
+    "v734:0904:cafeteria": 1
+  },
+  "rules": 2087,
+  "unique": 2087,
+  "connected": 30
+}
