@@ -1853,6 +1853,52 @@ drawClub61=function(){clubDraw888();let c=club61()||p.clubs61?.at(-1);if(!c)retu
  for(const id of ['win','v52:clubcontest','v58:regional','v58:nationalclub',...Array.from({length:4},(_,i)=>'v61:contest'+i)]){let r=byId(id);if(r)r.ok=()=>false;}
  const drawContest884=drawClub61;drawClub61=function(){drawContest884();let c=club61()||p.clubs61?.at(-1);if(!c)return;let z=clubData888(c),el=document.createElement('section');el.innerHTML='<h3>大会・発表の詳細</h3>'+ (z.competitions.slice().reverse().map(x=>'<details><summary>'+esc(x.season)+' ／ '+esc(x.state)+' ／ 第'+(x.start+1)+'週</summary>'+x.rounds.map(r=>'<p>'+esc(stages884[r.level])+'：'+esc(r.outcome)+' ／ 評価 '+r.score+'</p>').join('')+'</details>').join('')||'<p>参加記録なし</p>');$('menuContent60').append(el);};
 
+
+ // beta 0.8.8 phase 5: athletic career
+ const athletic885=()=>[...(p.clubs61||[])].reverse().find(c=>c.sport&&c.v888);
+ const career885=()=>p.sport885??={interest:30,offer:null,route:null,history:[],seen:[],fallback:null};
+ const merit885=c=>Math.max(0,...c.v888.competitions.flatMap(x=>x.rounds.filter(r=>r.good).map(r=>r.level+1)),...c.results.filter(r=>r.good).map(r=>Math.min(3,r.level||0)));
+ const eligible885=c=>!!c&&c.v888.tech>=55&&c.v888.advisor>=45&&merit885(c)>=2&&p.s[0]>=35&&p.s[4]>=35;
+ const open885=()=>grade()===3&&week<140&&!life64().applied&&!life64().result;
+ const interest885=d=>career885().interest=clamp(career885().interest+d);
+ const reg885=(i,ok,run)=>register734('sport885:'+String(i).padStart(2,'0'),'進路','進路','進路準備',i===7?24:15,()=>!!athletic885()&&!career885().seen.includes(i)&&ok(athletic885(),career885()),()=>{let c=athletic885(),z=career885(),t=run(c,z);z.seen.push(i);z.history.push({week,title:t});return [note64(t),'競技進路記録'];},1);
+ const say885=(t,d=0,prep=0)=>(c,z)=>{interest885(d);if(prep)prep64(prep);return t;};
+ reg885(1,()=>grade()>=1,say885('高校卒業後も競技を続けることを考えた',12));
+ reg885(2,c=>c.v888.activities>=5,say885('自分の競技技術がどこまで通用するか考えた',5));
+ reg885(3,c=>merit885(c)>=1,say885('大会経験から競技を続けたい気持ちが強まった',15));
+ reg885(4,c=>c.v888.motivation>=65,say885('競技を続けている卒業生の話を調べた',10));
+ reg885(5,()=>grade()>=2,say885('競技と学業を両立する生活を想像した',5));
+ reg885(6,c=>c.v888.motivation<40,say885('競技を仕事にすることへの迷いを感じた',-15));
+ reg885(7,(c,z)=>open885()&&eligible885(c)&&!z.offer&&z.interest>=35,(c,z)=>{let level=merit885(c),route='スポーツ推薦';if(level>=4&&c.v888.tech>=90&&['野球部','サッカー部','バスケットボール部','バレー部'].includes(c.name)&&Math.random()<.025)route='プロ選手契約';else if(level>=3&&c.v888.tech>=80&&['陸上部','水泳部','柔道部','卓球部','バレー部','バドミントン部'].includes(c.name)&&Math.random()<.12)route='実業団就職';z.offer={route,week,state:'打診',club:c.name};return route+'に関する打診を受けた';});
+ reg885(8,(c,z)=>open885()&&z.offer?.state==='打診',say885('顧問と競技進路の条件を確認した',5,5));
+ reg885(9,(c,z)=>open885()&&z.offer?.state==='打診',say885('競技を続ける場合の学費や生活費を家族と検討した',0,5));
+ reg885(10,(c,z)=>open885()&&z.offer?.state==='打診'&&z.interest>=55&&eligible885(c),(c,z)=>{z.fallback=p.goal==='スポーツ推薦'?'大学進学':p.goal;z.offer.state='受諾';z.route=z.offer.route;p.goal=z.route;prep64(15);return z.route+'を第一志望に決めた';});
+ reg885(11,(c,z)=>open885()&&z.offer?.state==='打診'&&z.interest<55,(c,z)=>{z.offer.state='辞退';return '競技進路の打診を辞退した';});
+ reg885(12,(c,z)=>open885()&&z.offer?.state==='受諾',say885('大会成績と活動記録を提出用に整理した',0,10));
+ reg885(13,(c,z)=>open885()&&z.offer?.state==='受諾',say885('競技進路の面談に向けて志望理由をまとめた',0,10));
+ reg885(14,(c,z)=>open885()&&z.offer?.state==='受諾'&&p.s[0]<50,say885('推薦に必要な学業条件を満たすため勉強計画を立てた',0,5));
+ reg885(15,(c,z)=>open885()&&z.interest>=55&&!z.offer&&p.goal!=='就職',(c,z)=>{p.goal='大学進学';z.route='大学で競技継続を希望';return '一般受験で進学し競技を続ける方針を考えた';});
+ reg885(16,(c,z)=>open885()&&z.interest>=45&&!z.offer,say885('スポーツ指導者の仕事について調べた',5,5));
+ reg885(17,(c,z)=>open885()&&z.interest>=45&&!z.offer,say885('トレーナーに必要な資格や学習内容を調べた',5,5));
+ reg885(18,(c,z)=>open885()&&z.interest>=45&&!z.offer,say885('競技を続けながら働ける環境を探した',5,5));
+ reg885(19,(c,z)=>open885()&&z.interest<40&&!z.offer,(c,z)=>{z.route='趣味として競技継続';return '競技は趣味として続けることを考えた';});
+ reg885(20,(c,z)=>open885()&&z.interest>=40&&!z.offer,say885('進学先の競技環境と学びたい分野を比較した',0,5));
+ reg885(21,c=>c.injuryUntil>=week,say885('怪我によって競技継続への不安を感じた',-15));
+ reg885(22,c=>c.v888.competitions.some(x=>x.rounds.some(r=>!r.good)),say885('大会での敗退から競技の将来を見直した',-10));
+ reg885(23,(c,z)=>open885()&&z.offer?.state==='受諾'&&z.interest<35,(c,z)=>{z.offer.state='辞退';p.goal=z.fallback&&z.fallback!=='未定'?z.fallback:'大学進学';z.route=null;return '推薦を辞退して別の進路を選んだ';});
+ reg885(24,(c,z)=>open885()&&z.offer?.state==='受諾'&&p.s[0]<35,(c,z)=>{z.offer.state='条件未達';p.goal='大学進学';z.route=null;return '学業条件を満たせず推薦進路を変更した';});
+ reg885(25,c=>c.end!==undefined&&c.v888.motivation<50,say885('引退後に競技以外の興味を探し始めた',-10));
+ reg885(26,(c,z)=>week>=145&&z.offer?.state==='不成立',say885('競技進路が成立せず別の選択肢を探した',-10));
+ reg885(27,(c,z)=>week>=145&&z.offer?.state==='成立',say885('新しい競技環境に向けて準備を始めた'));
+ reg885(28,(c,z)=>week>=145&&z.offer?.state==='成立',say885('高校の顧問に競技進路の決定を報告した'));
+ reg885(29,(c,z)=>week>=145&&z.route==='大学で競技継続を希望'&&/合格/.test(life64().result||'')&&!/不合格/.test(life64().result||''),say885('進学先での競技活動について情報を集めた'));
+ reg885(30,(c,z)=>week>=145&&z.interest<40,say885('卒業後は無理のない範囲で競技を楽しもうと考えた'));
+ const sportPaths885=['スポーツ推薦','実業団就職','プロ選手契約'];
+ const choose885=choose64;choose64=function(){let path=choose885();if(sportPaths885.includes(path)&&career885().offer?.state!=='受諾')return '大学進学';return path;};
+ const score885=score64;score64=function(path){if(!sportPaths885.includes(path))return score885(path);let c=athletic885();return c&&eligible885(c)?clamp(strength884(c)*.65+p.s[0]*.15+(p.career?.prep||0)*.2):0;};
+ const result885=result64;result64=function(){let l=life64(),z=career885(),path=l.applied?.path;if(l.result||!sportPaths885.includes(path))return result885();let c=athletic885(),ok=z.offer?.state==='受諾'&&z.offer.route===path&&eligible885(c)&&Math.random()<Math.max(.05,Math.min(.9,score64(path)/100));l.result=ok?(path==='スポーツ推薦'?'スポーツ推薦：合格':path==='実業団就職'?'実業団：内定':'プロ選手：契約成立'):'競技進路不成立・進路再検討';if(z.offer)z.offer.state=ok?'成立':'不成立';p.outcome=l.result;note64(l.result);return l.result;};
+ const draw885=drawCareer64;drawCareer64=function(){draw885();let c=athletic885();if(!c)return;let z=career885(),el=document.createElement('section');el.innerHTML='<h3>競技と将来</h3><p>競技継続意欲 '+z.interest+'/100</p><progress max="100" value="'+z.interest+'"></progress><p>打診：'+esc(z.offer?z.offer.route+' ／ '+z.offer.state:'なし')+'</p><p>将来展望：'+esc(z.route||'未定')+'</p>'+z.history.slice().reverse().map(x=>'<p>第'+(x.week+1)+'週 '+esc(x.title)+'</p>').join('');$('menuContent60').append(el);};
+
 for(let b of $('intro').querySelectorAll('button'))if(b.textContent==='前回の続き')b.onclick=resume42;
 $('start').onclick=init;last=performance.now();requestAnimationFrame(tick);
 </script></html>
