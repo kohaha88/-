@@ -2412,4 +2412,16 @@ function retailBuy092(row){let [id,store,name,base,idx,cat]=row,cost=retailPrice
 for(const row of retailRows092)register734('retail092:'+row[0],'経済','経済',tax712['経済'][0],10,()=>retailGate092(row),()=>retailBuy092(row),8);
 const retailDraw092=drawEco63;drawEco63=function(){retailDraw092();let s=document.createElement('section'),z=p.retail092;s.innerHTML='<h3>店舗・消費記録</h3><details><summary>地域の参考価格</summary>'+retailRows092.map(r=>'<p>'+esc(r[1])+' ／ '+esc(r[2])+' '+retailPrice092(r).toLocaleString()+'円</p>').join('')+'</details><details><summary>最近の店舗利用</summary>'+((z?.history||[]).slice(-20).reverse().map(x=>'<p>第'+(x.week+1)+'週 '+esc(x.store)+' ／ '+esc(x.name)+' '+x.cost.toLocaleString()+'円</p>').join('')||'<p>記録なし</p>')+'</details>'; $('menuContent60').append(s);};
 
+
+const durableRows092=[["phone","スマートフォン",45000,6,"デジタル","スマートフォンで連絡を取った"],["umbrella","折り畳み傘",1800,5,"日用品","折り畳み傘を持って出かけた"],["watch","腕時計",4500,4,"日用品","腕時計で時間を確認した"],["bottle","水筒",2200,5,"日用品","水筒を学校に持参した"],["tablet","タブレット",35000,6,"学業","タブレットで資料を読んだ"]];
+goods857.push(...durableRows092);
+function durableState092(){return p.durable092??={last:-1,history:[]};}
+function durableCondition092(x){return x.condition092??=(x.state==='使用可能'?Math.max(15,100-Math.floor(Math.max(0,week-x.week)*.6)-Math.min(30,x.uses||0)):x.state==='紛失'?0:20);}
+function durableAdvance092(){let z=durableState092();if(z.last>=week)return;z.last=week;for(let g of goods857){let x=owned857(g);if(!x||x.state!=='使用可能')continue;let v=durableCondition092(x);x.condition092=Math.max(0,v-(x.lastUse===week-1?2:1));if(x.condition092===0)x.state='劣化・故障';}}
+function durableRepair092(g){let x=owned857(g),cost=price835(Math.round(g[2]*.25),g[3]);if(!x||x.state!=='劣化・故障'||freeMoney857()<cost||!cash63(-cost,g[1]+'の修理'))return ['修理を見送った','支出なし'];x.state='使用可能';x.condition092=75;x.repairs092=(x.repairs092||0)+1;durableState092().history.push({week,id:g[0],action:'修理',cost});return [g[1]+'を修理して再び使えるようになった','所持金 -'+cost+'円'];}
+for(const g of durableRows092){shop857(g[0]+':buy',()=>goodsOK857(g)&&!owned857(g)&&freeMoney857()>=price835(g[2],g[3]),()=>buy857(g),20);shop857(g[0]+':use',()=>usable857(g)&&goodsOK857(g),()=>{let x=owned857(g);x.uses++;x.lastUse=week;return [g[5],'変化なし'];},8);shop857(g[0]+':replace',()=>owned857(g)&&!usable857(g)&&freeMoney857()>=price835(g[2],g[3]),()=>buy857(g),24);}
+for(const g of goods857){let care=byId('v734:shop857:'+g[0]+':care');if(care){let old=care.run;care.run=()=>{let x=owned857(g);x.condition092=Math.min(100,durableCondition092(x)+12);return old();};}if(['phone','tablet','earphone','camera','watch','battery'].includes(g[0]))shop857(g[0]+':repair092',()=>owned857(g)?.state==='劣化・故障'&&freeMoney857()>=price835(Math.round(g[2]*.25),g[3]),()=>durableRepair092(g),12);}
+const durableBegin092=begin;begin=function(){durableBegin092();durableAdvance092();};
+const durableDraw092=drawEco63;drawEco63=function(){durableDraw092();let s=document.createElement('section');s.innerHTML='<h3>所有物の状態</h3>'+Object.values(possessions857()).map(x=>'<p>'+esc(x.name)+' ／ '+esc(x.state)+' ／ 耐久 '+(x.condition092??(x.state==='使用可能'?100:0))+'% ／ 修理 '+(x.repairs092||0)+'回</p>').join('');$('menuContent60').append(s);};
+
 </script></html>
