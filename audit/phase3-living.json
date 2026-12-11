@@ -1,0 +1,260 @@
+{
+  "test": {
+    "results": [
+      {
+        "max": 10,
+        "week": 155,
+        "end": "卒業",
+        "stable": true,
+        "living": {
+          "version": 1,
+          "town": "常盤台",
+          "region": "農村",
+          "mode": "徒歩",
+          "minutes": 35,
+          "fare": 0,
+          "facilities": [
+            {
+              "kind": "自宅",
+              "name": "常盤台住宅地区",
+              "minutes": 0
+            },
+            {
+              "kind": "学校",
+              "name": "県立高森農業高等学校",
+              "minutes": 35
+            },
+            {
+              "kind": "コンビニ",
+              "name": "ポッケマート",
+              "minutes": 6
+            },
+            {
+              "kind": "飲食店",
+              "name": "ぱんの樹",
+              "minutes": 20
+            },
+            {
+              "kind": "公園",
+              "name": "常盤台中央公園",
+              "minutes": 19
+            },
+            {
+              "kind": "図書館",
+              "name": "常盤台図書館",
+              "minutes": 20
+            }
+          ]
+        }
+      },
+      {
+        "max": 10,
+        "week": 155,
+        "end": "卒業",
+        "stable": true,
+        "living": {
+          "version": 1,
+          "town": "久森",
+          "region": "郊外",
+          "mode": "自転車",
+          "minutes": 45,
+          "fare": 0,
+          "facilities": [
+            {
+              "kind": "自宅",
+              "name": "久森住宅地区",
+              "minutes": 0
+            },
+            {
+              "kind": "学校",
+              "name": "白鳳大学附属総合高等学校",
+              "minutes": 45
+            },
+            {
+              "kind": "コンビニ",
+              "name": "ポッケマート",
+              "minutes": 8
+            },
+            {
+              "kind": "飲食店",
+              "name": "珈琲余韻",
+              "minutes": 15
+            },
+            {
+              "kind": "公園",
+              "name": "久森中央公園",
+              "minutes": 14
+            },
+            {
+              "kind": "図書館",
+              "name": "久森図書館",
+              "minutes": 31
+            },
+            {
+              "kind": "駅",
+              "name": "久森駅",
+              "minutes": 19
+            }
+          ]
+        }
+      },
+      {
+        "max": 10,
+        "week": 155,
+        "end": "卒業",
+        "stable": true,
+        "living": {
+          "version": 1,
+          "town": "高嶺",
+          "region": "地方都市",
+          "mode": "徒歩",
+          "minutes": 11,
+          "fare": 0,
+          "facilities": [
+            {
+              "kind": "自宅",
+              "name": "高嶺住宅地区",
+              "minutes": 0
+            },
+            {
+              "kind": "学校",
+              "name": "星華学院高等学校",
+              "minutes": 11
+            },
+            {
+              "kind": "コンビニ",
+              "name": "ポッケマート",
+              "minutes": 11
+            },
+            {
+              "kind": "飲食店",
+              "name": "麺屋ごう",
+              "minutes": 18
+            },
+            {
+              "kind": "公園",
+              "name": "高嶺中央公園",
+              "minutes": 9
+            },
+            {
+              "kind": "図書館",
+              "name": "高嶺図書館",
+              "minutes": 34
+            },
+            {
+              "kind": "駅",
+              "name": "高嶺駅",
+              "minutes": 9
+            }
+          ]
+        }
+      },
+      {
+        "max": 10,
+        "week": 155,
+        "end": "卒業",
+        "stable": true,
+        "living": {
+          "version": 1,
+          "town": "高嶺",
+          "region": "山間部",
+          "mode": "自転車",
+          "minutes": 45,
+          "fare": 0,
+          "facilities": [
+            {
+              "kind": "自宅",
+              "name": "高嶺住宅地区",
+              "minutes": 0
+            },
+            {
+              "kind": "学校",
+              "name": "市立夕凪工業高等学校",
+              "minutes": 45
+            },
+            {
+              "kind": "コンビニ",
+              "name": "ポッケマート",
+              "minutes": 15
+            },
+            {
+              "kind": "飲食店",
+              "name": "ぱんの樹",
+              "minutes": 8
+            },
+            {
+              "kind": "公園",
+              "name": "高嶺中央公園",
+              "minutes": 19
+            },
+            {
+              "kind": "図書館",
+              "name": "高嶺図書館",
+              "minutes": 14
+            }
+          ]
+        }
+      },
+      {
+        "max": 10,
+        "week": 155,
+        "end": "卒業",
+        "stable": true,
+        "living": {
+          "version": 1,
+          "town": "三ヶ瀬",
+          "region": "郊外",
+          "mode": "徒歩",
+          "minutes": 35,
+          "fare": 0,
+          "facilities": [
+            {
+              "kind": "自宅",
+              "name": "三ヶ瀬住宅地区",
+              "minutes": 0
+            },
+            {
+              "kind": "学校",
+              "name": "県立三ヶ瀬高等学校",
+              "minutes": 35
+            },
+            {
+              "kind": "コンビニ",
+              "name": "ポッケマート",
+              "minutes": 12
+            },
+            {
+              "kind": "飲食店",
+              "name": "ぱんの樹",
+              "minutes": 19
+            },
+            {
+              "kind": "公園",
+              "name": "三ヶ瀬中央公園",
+              "minutes": 22
+            },
+            {
+              "kind": "図書館",
+              "name": "三ヶ瀬図書館",
+              "minutes": 21
+            },
+            {
+              "kind": "駅",
+              "name": "三ヶ瀬駅",
+              "minutes": 18
+            }
+          ]
+        }
+      }
+    ],
+    "rules": 2057,
+    "saved": true
+  },
+  "alerts": [],
+  "limitations": [
+    "travel times estimated independently",
+    "no fare deduction",
+    "no actual map or route graph",
+    "browser UI unverified"
+  ]
+}
