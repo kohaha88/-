@@ -381,7 +381,7 @@ const controls60=controls;controls=function(){controls60();for(let id of ['log',
 
 // beta 0.6.1 club subsystem
 const sports61=['バスケットボール','サッカー','陸上','テニス','卓球','剣道','水泳','バレー','野球','柔道','バドミントン','ハンドボール'];
-function club61(){p.clubs61??=[];let c=p.clubs61.at(-1);if(c&&c.name!==p.club&&!c.end){c.end=week;c.reason=p.retired?'引退':'退部'}if(p.club==='帰宅部')return null;if(!c||c.end!==undefined||c.name!==p.club){c={name:p.club,start:week,sport:sports61.includes(p.club.replace(/部$/,'')),members:[],advisor:null,skill:p.clubWork||0,team:50,practice:0,results:[],role:'一般部員',injuryUntil:-1};p.clubs61.push(c)}let members=student51().filter(a=>a.npc?.club===c.name);if(members.length<8){let candidates=student51().filter(a=>!members.includes(a)&&(!a.npc?.club||a.npc.club==='帰宅部'));for(let a of candidates.slice(0,8-members.length)){npc51(a).npc.club=c.name;members.push(a)}}c.members=members.map(a=>a.id);let teacher=people.find(a=>a.id===c.advisor&&eligible51(a))||people.find(a=>a.role==='教師'&&eligible51(a)&&a.job==='部活動顧問')||people.find(a=>a.role==='教師'&&eligible51(a));c.advisor=teacher?.id??null;return c}
+function club61(){p.clubs61??=[];let c=p.clubs61.at(-1);if(c&&c.name!==p.club&&!c.end){c.end=week;c.reason=p.retired?'引退':'退部'}if(p.club==='帰宅部')return null;if(!c||c.end!==undefined||c.name!==p.club){c={name:p.club,start:week,sport:sports61.includes(p.club.replace(/部$/,'')),members:[],advisor:null,skill:p.clubWork||0,team:50,practice:0,results:[],role:'一般部員',injuryUntil:-1};p.clubs61.push(c)}clubRosterSync091(c);let teacher=people.find(a=>a.id===c.advisor&&eligible51(a))||people.find(a=>a.role==='教師'&&eligible51(a)&&a.job==='部活動顧問')||people.find(a=>a.role==='教師'&&eligible51(a));c.advisor=teacher?.id??null;return c}
 function active61(){return p.club!=='帰宅部'&&!p.retired&&!p.suspended&&p.s[4]>=35&&!!club61()}
 function member61(c,kind){return c.members.map(id=>people.find(a=>a.id===id)).filter(a=>eligible51(a)&&(kind==='senior'?a.year>grade():kind==='junior'?a.year<grade():true))}
 function result61(c,level){let chance=Math.max(.05,Math.min(.9,(c.skill+c.team)/200-(level-1)*.18));let good=Math.random()<chance;let title=(c.sport?['練習試合','地区大会','県大会','全国大会']:['校内発表','地区コンクール','県コンクール','全国コンクール'])[level];c.results.push({week,title,good,level});if(good&&level>0){p.awards=(p.awards||0)+1;shift58(5);p.career??={prep:0};p.career.prep=(p.career.prep||0)+5}change(5,good?15:-5);return [c.name+'の'+title+'で'+(good?'好成績を収めた':'課題が残った'),good?'活動実績':'活動記録']}
@@ -1996,6 +1996,57 @@ const rows0904=[
 ['weekfriend','友情','休日に友人と近所を散歩した',5,5,()=>habits0904().weekend==='友人と外出'&&friends58().length>0]
 ];
 for(let [id,major,title,i,n,ok] of rows0904){let group=index712.has(major)?major:'学校生活';register734('0904:'+id,major,group,tax712[group][0],10,ok,()=>{change(i,n);return [typeof title==='function'?title():title,keys[i]+' '+(n>0?'+':'')+n];},8,0);}
+
+
+// β0.9.1 club module — Phase 2
+function clubRosterSync091(c){
+ if(!c)return 0;
+ const z=c.roster091??={membersById:{},lastReconcileWeek:-1,seeded:false};
+ let members=student51().filter(a=>a.npc?.club===c.name&&a.year>=1&&a.year<=3);
+ if(!z.seeded){
+  z.seeded=true;
+  for(let y=1;y<=3;y++){
+   if(members.some(a=>a.year===y))continue;
+   let a=student51().find(a=>a.year===y&&(!a.npc?.club||a.npc.club==='帰宅部'));
+   if(!a){a=add('生徒');npc51(a);a.year=y;a.classNo=classNumber082(y);a.age=Math.max(15,Math.min(18,p.age+y-grade()));}
+   a.npc.club=c.name;members.push(a);
+  }
+ }
+ const ids=new Set(members.map(a=>a.id));
+ for(const [id,m] of Object.entries(z.membersById))if(!ids.has(Number(id))){m.active=false;m.leftWeek??=week;}
+ for(const a of members){
+  const m=z.membersById[a.id]??={joinedWeek:week,skill:clamp(rand(25,65)+(a.year-1)*10),role:'一般部員',respect:rand(30,70),active:true};
+  m.active=true;delete m.leftWeek;
+ }
+ c.members=[...ids];z.lastReconcileWeek=week;
+ clubRoles091(c,members);return c.members.length;
+}
+function clubRoles091(c,members){
+ const z=c.roster091.membersById;
+ const sorted=members.slice().sort((a,b)=>b.year-a.year||z[b.id].skill-z[a.id].skill||a.id-b.id);
+ const roles=['部長','副部長'];
+ for(const role of roles){
+  let keep=sorted.find(a=>z[a.id].role===role);
+  if(p.clubRole===role||c.role===role){for(const a of sorted)if(z[a.id].role===role)z[a.id].role='一般部員';continue;}
+  if(!keep){keep=sorted.find(a=>!roles.includes(z[a.id].role));if(keep)z[keep.id].role=role;}
+  for(const a of sorted)if(a!==keep&&z[a.id].role===role)z[a.id].role='一般部員';
+ }
+}
+function clubJoin091(personId,clubName){
+ const a=people.find(x=>x.id===personId);if(!eligible51(a)||a.role!=='生徒'||!clubName||clubName==='帰宅部')return false;
+ npc51(a);if(a.npc.club&&a.npc.club!=='帰宅部'&&a.npc.club!==clubName)return false;
+ a.npc.club=clubName;clubReconcile091();return true;
+}
+function clubLeave091(personId,reason){
+ const a=people.find(x=>x.id===personId);if(!a||a.role!=='生徒'||!a.npc)return false;
+ for(const c of p.clubs61||[]){const m=c.roster091?.membersById[personId];if(m?.active){m.active=false;m.leftWeek=week;m.reason=reason||'離脱';}c.members=c.members.filter(id=>id!==personId);}
+ a.npc.club='帰宅部';return true;
+}
+function clubReconcile091(){const c=p.clubs61?.at(-1);return c&&c.end===undefined&&c.name===p.club&&!p.retired?clubRosterSync091(c):0;}
+function clubElect091(clubName){const c=p.clubs61?.at(-1);if(!c||c.name!==clubName||c.end!==undefined||p.retired)return false;clubRosterSync091(c);return true;}
+function clubRelation091(a,c){const m=c?.roster091?.membersById[a.id];return {position:a.year>grade()?'先輩':a.year<grade()?'後輩':'同級生',respect:m?.respect??50,bond:a.bond??0};}
+const drawClubBase091=drawClub61;
+drawClub61=function(){drawClubBase091();const c=p.clubs61?.at(-1);if(!c?.roster091)return;const el=document.createElement('section');el.innerHTML='<h3>部員詳細</h3>'+[...c.members].map(id=>{const a=people.find(x=>x.id===id),m=c.roster091.membersById[id];if(!a||!m)return '';const q=clubRelation091(a,c);return '<p>'+names(a.name)+' ／ '+a.year+'年・'+q.position+' ／ '+esc(m.role)+' ／ 実力 '+m.skill+' ／ 尊敬 '+q.respect+' ／ 親密 '+q.bond+'</p>';}).join('');$('menuContent60').appendChild(el);};
 
 for(let b of $('intro').querySelectorAll('button'))if(b.textContent==='前回の続き')b.onclick=resume42;
 $('start').onclick=init;last=performance.now();requestAnimationFrame(tick);
