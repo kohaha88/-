@@ -1956,6 +1956,47 @@ let home=z.facilities.find(f=>f.kind==='自宅'),school=z.facilities.find(f=>f.k
 const drawBase0903=drawLiving0903;
 drawLiving0903=function(){drawBase0903();let z=living0903(),fs=z.facilities,extent=Math.max(500,...fs.map(f=>Math.max(Math.abs(f.x),Math.abs(f.y))))*1.25,xy=f=>[160+f.x/extent*140,120+f.y/extent*100],points=z.route.map(q=>fs.find(f=>f.name===q.from)).concat(fs.find(f=>f.kind==='学校')).filter(Boolean).map(f=>xy(f).join(',')).join(' ');let svg='<svg viewBox="0 0 320 240" width="100%" role="img" aria-label="生活圏概略図"><rect width="320" height="240" rx="12" fill="#e8eee5"/><polyline points="'+points+'" fill="none" stroke="#3274b0" stroke-width="3" stroke-dasharray="5 3"/>'+fs.map((f,i)=>{let [x,y]=xy(f);return '<circle cx="'+x+'" cy="'+y+'" r="9" fill="#fff" stroke="#456"/><text x="'+x+'" y="'+(y+4)+'" font-size="10" text-anchor="middle" fill="#234">'+(i+1)+'</text>';}).join('')+'</svg>';let el=document.createElement('section');el.innerHTML='<h3>生活圏概略図</h3>'+svg+'<p>番号：'+fs.map((f,i)=>(i+1)+' '+esc(f.kind)).join(' ／ ')+'</p><h3>通学経路</h3>'+z.route.map(q=>'<p>'+esc(q.from)+' → '+esc(q.to)+'（'+esc(q.mode)+' '+q.minutes+'分）</p>').join('')+'<p>距離・運賃はゲーム内推定値</p>';$('menuContent60').appendChild(el);};
 
+
+function habits0904(){if(p.habits0904)return p.habits0904;let z=living0903(),wake=Math.max(330,450-z.minutes-rand(15,35)),bed=rand(22*60,25*60);return p.habits0904={wake,bed,breakfast:pick(['ご飯','パン','軽食','食べないことが多い']),lunch:pick(['弁当','購買','学食']),weekend:pick(['自宅で休む','趣味','友人と外出','勉強']),returnHome:Math.min(21*60,16*60+z.minutes+(p.club==='帰宅部'?0:90)),lastWeek:-1};}
+const initHabit0904=init;init=function(){initHabit0904();habits0904();};
+const beginHabit0904=begin;begin=function(){beginHabit0904();let h=habits0904();if(h.lastWeek!==week){h.lastWeek=week;h.returnHome=Math.min(21*60,16*60+living0903().minutes+(p.club==='帰宅部'?0:90)+(eco63().job?60:0));}};
+const fmtHabit0904=n=>String(Math.floor(n/60)%24).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+const drawHabit0904=drawLiving0903;drawLiving0903=function(){drawHabit0904();let h=habits0904(),el=document.createElement('section');el.innerHTML='<h3>普段の生活（登校日目安）</h3><p>起床 '+fmtHabit0904(h.wake)+' ／ 朝食 '+esc(h.breakfast)+'</p><p>昼食 '+esc(h.lunch)+' ／ 帰宅 '+fmtHabit0904(h.returnHome)+'</p><p>就寝 '+fmtHabit0904(h.bed)+' ／ 休日 '+esc(h.weekend)+'</p>';$('menuContent60').appendChild(el);};
+const loc0904=k=>living0903().facilities.find(f=>f.kind===k)?.name;
+const rows0904=[
+['alarm','学校生活','目覚ましを止めて二度寝し、朝の支度を急いだ',4,-5,()=>school()],
+['early','学校生活','いつもより早く起きて余裕を持って登校した',5,5,()=>school()],
+['breakfast','健康','朝食を抜いて午前中に空腹を感じた',4,-5,()=>school()&&habits0904().breakfast==='食べないことが多い'],
+['toast','健康','朝食をゆっくり食べてから家を出た',4,5,()=>school()&&habits0904().breakfast!=='食べないことが多い'],
+['forgot','学校生活','玄関で忘れ物に気付き部屋へ戻った',5,-5,()=>school()],
+['bike','学校生活','自転車の空気が減っていて登校に時間がかかった',4,-5,()=>school()&&living0903().mode==='自転車'],
+['walk','健康','徒歩通学の途中で季節の花を見つけた',5,5,()=>school()&&living0903().mode==='徒歩'],
+['train','学校生活',()=>loc0904('駅')+'で電車を一本見送った',5,-5,()=>school()&&living0903().mode==='電車'&&!!loc0904('駅')],
+['bus','学校生活',()=>loc0904('バス停')+'でバスを待ちながら単語帳を開いた',0,5,()=>school()&&living0903().mode==='バス'&&!!loc0904('バス停')],
+['bag','学校生活','教科書を詰めすぎて通学鞄が重くなった',4,-5,()=>school()],
+['bento','学校生活','弁当のおかずが好物で昼休みが楽しみになった',5,5,()=>school()&&habits0904().lunch==='弁当'],
+['bread','学校生活','購買の目当てのパンが売り切れていた',5,-5,()=>school()&&habits0904().lunch==='購買'],
+['cafeteria','学校生活','学食の列が長く昼休みの残り時間が少なくなった',5,-5,()=>school()&&habits0904().lunch==='学食'],
+['water','健康','水筒を持参してこまめに水分を取った',4,5,()=>school()],
+['desk','学校生活','机の中を整理してなくしたプリントを見つけた',0,5,()=>school()],
+['library','学業',()=>loc0904('図書館')+'で課題を進めた',0,5,()=>!!loc0904('図書館')],
+['park','健康',()=>loc0904('公園')+'を散歩して気分転換した',5,5,()=>!!loc0904('公園')],
+['store','学校生活',()=>loc0904('コンビニ')+'の前で新商品のポスターを見かけた',5,5,()=>!!loc0904('コンビニ')],
+['cafe','学校生活',()=>loc0904('飲食店')+'の前を通り店内の様子を眺めた',5,5,()=>!!loc0904('飲食店')],
+['rainbag','学校生活','帰宅後に濡れた通学鞄を乾かした',5,-5,()=>school()],
+['uniform','学校生活','翌日の制服を寝る前に準備した',5,5,()=>school()],
+['homework','学業','帰宅後すぐに宿題を終わらせた',0,5,()=>school()],
+['phone','健康','寝る前にスマホを見続けて寝不足になった',4,-5,()=>habits0904().bed>=23*60],
+['sleep','健康','早めに布団に入って疲れを取った',4,5,()=>true],
+['laundry','家庭','休日に自分の制服を洗濯した',5,5,()=>true],
+['room','家庭','部屋の片付けで昔の写真を見つけた',5,5,()=>true],
+['weekrest','健康','休日は家でのんびり過ごした',4,5,()=>habits0904().weekend==='自宅で休む'],
+['weekhobby','青春','休日に好きな趣味に集中した',5,5,()=>habits0904().weekend==='趣味'],
+['weekstudy','学業','休日の午前中に苦手科目を復習した',0,5,()=>habits0904().weekend==='勉強'],
+['weekfriend','友情','休日に友人と近所を散歩した',5,5,()=>habits0904().weekend==='友人と外出'&&friends58().length>0]
+];
+for(let [id,major,title,i,n,ok] of rows0904){let group=index712.has(major)?major:'学校生活';register734('0904:'+id,major,group,tax712[group][0],10,ok,()=>{change(i,n);return [typeof title==='function'?title():title,keys[i]+' '+(n>0?'+':'')+n];},8,0);}
+
 for(let b of $('intro').querySelectorAll('button'))if(b.textContent==='前回の続き')b.onclick=resume42;
 $('start').onclick=init;last=performance.now();requestAnimationFrame(tick);
 </script></html>
