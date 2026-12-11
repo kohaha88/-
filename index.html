@@ -2424,4 +2424,8 @@ for(const g of goods857){let care=byId('v734:shop857:'+g[0]+':care');if(care){le
 const durableBegin092=begin;begin=function(){durableBegin092();durableAdvance092();};
 const durableDraw092=drawEco63;drawEco63=function(){durableDraw092();let s=document.createElement('section');s.innerHTML='<h3>所有物の状態</h3>'+Object.values(possessions857()).map(x=>'<p>'+esc(x.name)+' ／ '+esc(x.state)+' ／ 耐久 '+(x.condition092??(x.state==='使用可能'?100:0))+'% ／ 修理 '+(x.repairs092||0)+'回</p>').join('');$('menuContent60').append(s);};
 
+
+const maintenanceRows092=[["phone","case","スマートフォンの保護ケースを交換した",1200],["tablet","film","タブレットの保護フィルムを貼り替えた",1000],["shoes","sole","靴の中敷きを交換した",700],["bag","zip","通学バッグのファスナーを修繕した",800],["coat","clean","防寒着をクリーニングに出した",1200],["camera","clean","カメラの清掃用品を購入した",600],["earphone","tip","イヤホンのイヤーピースを交換した",500],["watch","battery","腕時計の電池を交換した",1000],["bottle","seal","水筒のパッキンを交換した",400],["umbrella","care","折り畳み傘の撥水を手入れした",300],["club","care","部活動用具の消耗部品を交換した",900],["battery","cable","充電ケーブルを交換した",800],["book","cover","参考書に保護カバーを付けた",200],["hobby","care","趣味の道具のメンテナンス用品を購入した",700]];
+for(const [id,key,title,base] of maintenanceRows092){let g=goods857.find(x=>x[0]===id);shop857('maintenance092:'+id+':'+key,()=>usable857(g)&&durableCondition092(owned857(g))<=85&&freeMoney857()>=price835(base,g[3]),()=>{let x=owned857(g),cost=price835(base,g[3]);if(!cash63(-cost,g[1]+'の維持費'))return ['手入れを延期した','支出なし'];x.condition092=Math.min(100,durableCondition092(x)+15);durableState092().history.push({week,id,action:'維持',cost});return [title,'所持金 -'+cost+'円'];},24);}
+
 </script></html>
