@@ -1,0 +1,82 @@
+{
+  "a": {
+    "saved": true,
+    "name": "石井 華乃",
+    "posts": 5
+  },
+  "b": {
+    "loaded": {
+      "name": "石井 華乃",
+      "posts": 5,
+      "old": true,
+      "public": [
+        "前髪迷子",
+        "低音担当",
+        "セーブ忘れ",
+        "なつめ",
+        "積読が減らない",
+        "帰宅したい",
+        "犬派の猫飼い",
+        "寝坊常習犯",
+        "しば",
+        "数学の余白",
+        "靴ひも結び直す",
+        "限界理系",
+        "ポテサラ",
+        "右折が苦手",
+        "六弦",
+        "無糖",
+        "古本のしおり",
+        "積みプラの人",
+        "まだ下書き",
+        "さえ",
+        "三脚忘れた",
+        "ボス前で休憩",
+        "単語帳の裏",
+        "のり弁",
+        "遺物蒐集録",
+        "こはくの輪",
+        "夜更けの収集家"
+      ]
+    },
+    "results": [
+      {
+        "max": 10,
+        "week": 155,
+        "end": "卒業"
+      },
+      {
+        "max": 9,
+        "week": 155,
+        "end": "卒業"
+      },
+      {
+        "max": 9,
+        "week": 155,
+        "end": "卒業"
+      },
+      {
+        "max": 10,
+        "week": 155,
+        "end": "卒業"
+      },
+      {
+        "max": 10,
+        "week": 155,
+        "end": "卒業"
+      }
+    ],
+    "rules": 2057,
+    "saved": true
+  },
+  "alerts": [],
+  "deferred": [
+    "facility gameplay phase 3",
+    "remaining product categories phase 0.9.2"
+  ],
+  "limitations": [
+    "no real browser test",
+    "no external trademark check",
+    "NPC handle optional"
+  ]
+}
