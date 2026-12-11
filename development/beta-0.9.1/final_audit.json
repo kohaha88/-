@@ -1,0 +1,234 @@
+{
+  "count": 2132,
+  "unique": 2132,
+  "connected": true,
+  "compat": [
+    {
+      "week": 0,
+      "stable": true,
+      "marker": 0
+    },
+    {
+      "week": 51,
+      "stable": true,
+      "marker": 0
+    },
+    {
+      "week": 52,
+      "stable": true,
+      "marker": 1
+    },
+    {
+      "week": 103,
+      "stable": true,
+      "marker": 1
+    },
+    {
+      "week": 104,
+      "stable": true,
+      "marker": 2
+    }
+  ],
+  "out": [
+    {
+      "week": 155,
+      "end": "卒業",
+      "max": 7,
+      "checks": [
+        {
+          "week": 52,
+          "correct": true,
+          "again": false,
+          "members": 2
+        },
+        {
+          "week": 104,
+          "correct": true,
+          "again": false,
+          "members": 2
+        }
+      ],
+      "bytes": 1033075
+    },
+    {
+      "week": 155,
+      "end": "卒業",
+      "max": 9,
+      "checks": [
+        {
+          "week": 52,
+          "correct": true,
+          "again": false,
+          "members": 3
+        },
+        {
+          "week": 104,
+          "correct": true,
+          "again": false,
+          "members": 2
+        }
+      ],
+      "bytes": 864799
+    },
+    {
+      "week": 155,
+      "end": "卒業",
+      "max": 8,
+      "checks": [
+        {
+          "week": 52,
+          "correct": true,
+          "again": false,
+          "members": 0
+        },
+        {
+          "week": 104,
+          "correct": true,
+          "again": false,
+          "members": 0
+        }
+      ],
+      "bytes": 587212
+    },
+    {
+      "week": 155,
+      "end": "卒業",
+      "max": 10,
+      "checks": [
+        {
+          "week": 52,
+          "correct": true,
+          "again": false,
+          "members": 2
+        },
+        {
+          "week": 104,
+          "correct": true,
+          "again": false,
+          "members": 2
+        }
+      ],
+      "bytes": 957997
+    },
+    {
+      "week": 155,
+      "end": "卒業延期",
+      "max": 7,
+      "checks": [
+        {
+          "week": 52,
+          "correct": true,
+          "again": false,
+          "members": 1
+        },
+        {
+          "week": 104,
+          "correct": true,
+          "again": false,
+          "members": 1
+        }
+      ],
+      "bytes": 791799
+    },
+    {
+      "week": 155,
+      "end": "卒業",
+      "max": 7,
+      "checks": [
+        {
+          "week": 52,
+          "correct": true,
+          "again": false,
+          "members": 3
+        },
+        {
+          "week": 104,
+          "correct": true,
+          "again": false,
+          "members": 2
+        }
+      ],
+      "bytes": 947174
+    },
+    {
+      "week": 155,
+      "end": "卒業",
+      "max": 7,
+      "checks": [
+        {
+          "week": 52,
+          "correct": true,
+          "again": false,
+          "members": 1
+        },
+        {
+          "week": 104,
+          "correct": true,
+          "again": false,
+          "members": 2
+        }
+      ],
+      "bytes": 898691
+    },
+    {
+      "week": 155,
+      "end": "卒業",
+      "max": 10,
+      "checks": [
+        {
+          "week": 52,
+          "correct": true,
+          "again": false,
+          "members": 2
+        },
+        {
+          "week": 104,
+          "correct": true,
+          "again": false,
+          "members": 2
+        }
+      ],
+      "bytes": 850519
+    },
+    {
+      "week": 155,
+      "end": "卒業",
+      "max": 7,
+      "checks": [
+        {
+          "week": 52,
+          "correct": true,
+          "again": false,
+          "members": 3
+        },
+        {
+          "week": 104,
+          "correct": true,
+          "again": false,
+          "members": 2
+        }
+      ],
+      "bytes": 730069
+    },
+    {
+      "week": 155,
+      "end": "卒業",
+      "max": 6,
+      "checks": [
+        {
+          "week": 52,
+          "correct": true,
+          "again": false,
+          "members": 2
+        },
+        {
+          "week": 104,
+          "correct": true,
+          "again": false,
+          "members": 1
+        }
+      ],
+      "bytes": 949183
+    }
+  ]
+}
