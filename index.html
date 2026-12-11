@@ -185,7 +185,7 @@ byId('suspend').ok=()=>p.violations>=4&&!p.suspended&&p.violations>(p.lastDiscip
 const oldResolve51=resolve42;resolve42=function(id){if(id.startsWith('y5:')){let [,k,a]=id.split(':'),actor=people.find(x=>x.id===+a);if(!eligible51(actor)||p.suspended||p.s[4]<35||(k==='festival'&&!season05(8,9,10)))return ['予定していた共同活動を中止した','計画終了']}if(id==='exam'&&(p.suspended||p.s[4]<35))return ['補習は延期となった','予定変更'];return oldResolve51(id)};
 const new51=[['datewalk','恋愛',()=>eligible51(p.partner)&&p.s[4]>=40,()=>{bond(p.partner,10);change(5,10);return [p.partner.name+'と休日に散歩した','交際継続']}],['anniversary','恋愛',()=>eligible51(p.partner)&&p.romances>0,()=>{change(5,10);return [p.partner.name+'と交際の思い出を語った','幸福向上']}],['committee','学校',()=>school()&&p.committee!=='なし',()=>{change(3,5);return [p.committee+'の仕事を担当した','委員会活動']}],['interview','進路',()=>grade()===3&&school()&&p.goal==='就職',()=>{change(3,10);return ['就職面接の練習をした','面接対策']}],['mock','進路',()=>grade()>=2&&school()&&p.goal==='大学進学',()=>{change(0,5);return ['模擬試験の復習をした','受験対策']}],['clubrole','部活',()=>grade()>=2&&school()&&p.club!=='帰宅部'&&p.clubWork>=40&&!p.clubRole,()=>{p.clubRole='副部長';change(3,10);return [p.club+'の副部長に選ばれた','役職就任']}],['npcnews','友情',()=>student51().some(a=>a.bond>=15&&a.npc?.news),()=>{let a=pick(student51().filter(a=>a.bond>=15&&a.npc?.news));let t=a.npc.news;a.npc.news=null;return [a.name+'から'+t+'と聞いた','近況共有']}],['longstart','青春',()=>week<100&&close05().some(eligible51)&&!p.arc51.length,()=>{let a=pick(close05().filter(eligible51));p.arc51.push({actor:a.id,start:week,next:week+rand(8,12),stage:0});return [a.name+'と長期の自主制作を始めた','長期計画開始']}],['longstep','青春',()=>p.arc51.some(x=>x.next<=week),()=>{let x=p.arc51.find(x=>x.next<=week),a=people.find(a=>a.id===x.actor);if(!eligible51(a)||a.bond<0||p.suspended){p.arc51=p.arc51.filter(y=>y!==x);return ['自主制作の計画を中断した','計画終了']}if(++x.stage>=4){p.arc51=p.arc51.filter(y=>y!==x);let good=p.s[2]+a.bond>90;change(5,good?20:-10);return [a.name+'との長期制作'+(good?'が完成した':'を断念した'),'計画終了']}x.next=week+rand(8,12);bond(a,5);return [a.name+'と自主制作の進捗を確認した','計画継続']}]];
 for(const [id,cat,ok,run] of new51){rule('v51:'+id,cat,25,ok,run,8);rarityMap['v51:'+id]=1}rarityMap['v51:clubrole']=2;rarityMap.rare=3;rarityMap['special05:miracle']=4;for(const id of ['special05:speech','special05:comeback','special05:rescue','win'])byId(id).w*=5;byId('special05:award').w*=8;byId('special05:miracle').w*=8;
-const begin51=begin;begin=function(){if(week>0&&week%52===0){p.classNo=classNumber082(grade());for(const a of student51()){npc51(a);a.year++;a.classNo=classNumber082(a.year);if(a.year>3)depart52(a,'卒業')}for(let i=0;i<3;i++){let a=add('生徒');a.year=1}let t=people.filter(a=>a.role==='教師'&&!a.departed);let h=t.find(a=>a.job==='担任');if(h)h.job='教科担当';if(t.length)pick(t).job='担任'}for(const a of student51()){npc51(a);if(Math.random()<.12){a.npc.study=clamp(a.npc.study+pick([-5,5]));a.npc.affection=clamp(a.npc.affection+pick([-5,5]));let b=pick(student51().filter(b=>b!==a));if(b){a.npc.links[b.id]=clamp((a.npc.links[b.id]??50)+pick([-5,5]));if(!a.npc.partner&&!b.npc.partner&&a!==p.partner&&b!==p.partner&&a.npc.links[b.id]>=65&&orientation67(a,b)&&Math.random()<.1){a.npc.partner=b.id;b.npc.partner=a.id;a.npc.news='交際を始めた'}}if(Math.random()<.15)a.npc.news='進路について考えている'}}let age=p.age;begin51();p.age=15+Math.floor((week+52-p.birth)/52)-(p.birth===0?1:0);if(week===145&&p.goal==='就職'){p.outcome=Math.random()<(p.s[3]+p.s[4])/220?'就職内定':'就職先未定';let e=events.find(e=>e.cat==='進路');if(e){e.title=p.outcome;e.display=eventNames(e.title)}}};
+const begin51=begin;begin=function(){lifecycle091();for(const a of student51()){npc51(a);if(Math.random()<.12){a.npc.study=clamp(a.npc.study+pick([-5,5]));a.npc.affection=clamp(a.npc.affection+pick([-5,5]));let b=pick(student51().filter(b=>b!==a));if(b){a.npc.links[b.id]=clamp((a.npc.links[b.id]??50)+pick([-5,5]));if(!a.npc.partner&&!b.npc.partner&&a!==p.partner&&b!==p.partner&&a.npc.links[b.id]>=65&&orientation67(a,b)&&Math.random()<.1){a.npc.partner=b.id;b.npc.partner=a.id;a.npc.news='交際を始めた'}}if(Math.random()<.15)a.npc.news='進路について考えている'}}let age=p.age;begin51();p.age=15+Math.floor((week+52-p.birth)/52)-(p.birth===0?1:0);if(week===145&&p.goal==='就職'){p.outcome=Math.random()<(p.s[3]+p.s[4])/220?'就職内定':'就職先未定';let e=events.find(e=>e.cat==='進路');if(e){e.title=p.outcome;e.display=eventNames(e.title)}}};
 const gen51=generate;generate=function(){let old=events.length;gen51();if(events.length>old){let e=events.at(-1);if(e.id05==='win')p.awards++;if(p.club==='帰宅部')p.clubRole=null;if(p.partner)p.crush=null}};
 const fin51=finish;finish=function(){if(week>0&&week%26===0){if(p.s[3]>=75&&p.traits.includes('内向的'))p.traits=p.traits.map(t=>t==='内向的'?'社交的':t);if(p.s[3]<=25&&p.traits.includes('社交的'))p.traits=p.traits.map(t=>t==='社交的'?'内向的':t)}fin51()};
 const render51=render;render=function(){render51();if(p&&phase!=='profile'){$('person').innerHTML=names(p.name)+'（'+p.age+'歳・'+p.sex+'）／'+p.traits.join('・')+'／'+grade()+'年'+p.classNo+'組';let e=$('final05');if(phase==='end'&&e&&!e.dataset.v51){e.dataset.v51='1';e.innerHTML+='<h2>成長と軌跡</h2><p>交際 '+p.romances+'回／部活動実績 '+p.awards+'件</p><p>'+esc(p.initialTraits.join('・'))+' → '+esc(p.traits.join('・'))+'</p>'+p.timeline.map(t=>'<p>'+esc(t.date+' '+t.title)+'</p>').join('')}}};
@@ -197,7 +197,7 @@ const friend52=()=>pick(liveStudents52().filter(a=>a.bond>=15));
 function add52(id,cat,w,ok,run,cool=8,r=1){rule('v52:'+id,cat,w,ok,run,cool);rarityMap['v52:'+id]=r}
 function unlink52(a){if(!a)return;let b=people.find(x=>x.id===a.npc?.partner);if(b?.npc)b.npc.partner=null;if(a.npc)a.npc.partner=null;}
 function depart52(a,reason='転校'){a.departed=true;a.departureReason=reason;a.departureWeek=week;}
-const begin52=begin;begin=function(){if(week>0&&week%52===0){for(const a of student51())if(a.year>=3)depart52(a,'卒業')}begin52();p.age=15+Math.floor((week+52-p.birth)/52)-(p.birth===0?1:0);for(const a of student51()){npc51(a);a.npc.group??=null;if(a.npc.partner!=null&&people.find(b=>b.id===a.npc.partner)?.alive===false)unlink52(a)}if(p.partner?.alive===false){p.exPartners.push(p.partner.id);p.partner=null;}if(p.crush?.alive===false)p.crush=null;};
+const begin52=begin;begin=function(){begin52();p.age=15+Math.floor((week+52-p.birth)/52)-(p.birth===0?1:0);for(const a of student51()){npc51(a);a.npc.group??=null;if(a.npc.partner!=null&&people.find(b=>b.id===a.npc.partner)?.alive===false)unlink52(a)}if(p.partner?.alive===false){p.exPartners.push(p.partner.id);p.partner=null;}if(p.crush?.alive===false)p.crush=null;};
 add52('group','友情',20,()=>school()&&liveStudents52().filter(a=>a.bond>=15&&!a.npc.group).length>=2,()=>{let members=liveStudents52().filter(a=>a.bond>=15&&!a.npc.group).slice(0,3);let id=p.groups.length+1;p.groups.push({id,members:members.map(a=>a.id)});members.forEach(a=>a.npc.group=id);change(3,10);return [members.map(a=>a.name).join('、')+'と放課後に集まる仲間ができた','グループ形成']},20);
 add52('leavegroup','友情',8,()=>liveStudents52().some(a=>a.npc.group&&a.bond<5),()=>{let a=pick(liveStudents52().filter(a=>a.npc.group&&a.bond<5));let g=p.groups.find(g=>g.id===a.npc.group);if(g)g.members=g.members.filter(id=>id!==a.id);a.npc.group=null;return [a.name+'がいつもの集まりから離れた','グループ離脱']},20);
 add52('transferout','学校',.7,()=>school()&&week>10&&liveStudents52().length>5,()=>{let a=pick(liveStudents52());depart52(a);return [a.name+'が家庭の事情で転校した','転校']},52,2);
@@ -381,7 +381,7 @@ const controls60=controls;controls=function(){controls60();for(let id of ['log',
 
 // beta 0.6.1 club subsystem
 const sports61=['バスケットボール','サッカー','陸上','テニス','卓球','剣道','水泳','バレー','野球','柔道','バドミントン','ハンドボール'];
-function club61(){p.clubs61??=[];let c=p.clubs61.at(-1);if(c&&c.name!==p.club&&!c.end){c.end=week;c.reason=p.retired?'引退':'退部'}if(p.club==='帰宅部')return null;if(!c||c.end!==undefined||c.name!==p.club){c={name:p.club,start:week,sport:sports61.includes(p.club.replace(/部$/,'')),members:[],advisor:null,skill:p.clubWork||0,team:50,practice:0,results:[],role:'一般部員',injuryUntil:-1};p.clubs61.push(c)}let members=student51().filter(a=>a.npc?.club===c.name);if(members.length<8){let candidates=student51().filter(a=>!members.includes(a)&&(!a.npc?.club||a.npc.club==='帰宅部'));for(let a of candidates.slice(0,8-members.length)){npc51(a).npc.club=c.name;members.push(a)}}c.members=members.map(a=>a.id);let teacher=people.find(a=>a.id===c.advisor&&eligible51(a))||people.find(a=>a.role==='教師'&&eligible51(a)&&a.job==='部活動顧問')||people.find(a=>a.role==='教師'&&eligible51(a));c.advisor=teacher?.id??null;return c}
+function club61(){p.clubs61??=[];let c=p.clubs61.at(-1);if(c&&c.name!==p.club&&!c.end){c.end=week;c.reason=p.retired?'引退':'退部'}if(p.club==='帰宅部')return null;if(!c||c.end!==undefined||c.name!==p.club){c={name:p.club,start:week,sport:sports61.includes(p.club.replace(/部$/,'')),members:[],advisor:null,skill:p.clubWork||0,team:50,practice:0,results:[],role:'一般部員',injuryUntil:-1};p.clubs61.push(c)}clubRosterSync091(c);let teacher=people.find(a=>a.id===c.advisor&&eligible51(a))||people.find(a=>a.role==='教師'&&eligible51(a)&&a.job==='部活動顧問')||people.find(a=>a.role==='教師'&&eligible51(a));c.advisor=teacher?.id??null;return c}
 function active61(){return p.club!=='帰宅部'&&!p.retired&&!p.suspended&&p.s[4]>=35&&!!club61()}
 function member61(c,kind){return c.members.map(id=>people.find(a=>a.id===id)).filter(a=>eligible51(a)&&(kind==='senior'?a.year>grade():kind==='junior'?a.year<grade():true))}
 function result61(c,level){let chance=Math.max(.05,Math.min(.9,(c.skill+c.team)/200-(level-1)*.18));let good=Math.random()<chance;let title=(c.sport?['練習試合','地区大会','県大会','全国大会']:['校内発表','地区コンクール','県コンクール','全国コンクール'])[level];c.results.push({week,title,good,level});if(good&&level>0){p.awards=(p.awards||0)+1;shift58(5);p.career??={prep:0};p.career.prep=(p.career.prep||0)+5}change(5,good?15:-5);return [c.name+'の'+title+'で'+(good?'好成績を収めた':'課題が残った'),good?'活動実績':'活動記録']}
@@ -1997,6 +1997,340 @@ const rows0904=[
 ];
 for(let [id,major,title,i,n,ok] of rows0904){let group=index712.has(major)?major:'学校生活';register734('0904:'+id,major,group,tax712[group][0],10,ok,()=>{change(i,n);return [typeof title==='function'?title():title,keys[i]+' '+(n>0?'+':'')+n];},8,0);}
 
+
+// β0.9.1 club module — Phase 2
+function clubRosterSync091(c){
+ if(!c)return 0;
+ const z=c.roster091??={membersById:{},lastReconcileWeek:-1,seeded:false};
+ let members=student51().filter(a=>a.npc?.club===c.name&&a.year>=1&&a.year<=3);
+ if(!z.seeded){
+  z.seeded=true;
+  for(let y=1;y<=3;y++){
+   if(members.some(a=>a.year===y))continue;
+   let a=student51().find(a=>a.year===y&&(!a.npc?.club||a.npc.club==='帰宅部'));
+   if(!a){a=add('生徒');npc51(a);a.year=y;a.classNo=classNumber082(y);a.age=Math.max(15,Math.min(18,p.age+y-grade()));}
+   a.npc.club=c.name;members.push(a);
+  }
+ }
+ const ids=new Set(members.map(a=>a.id));
+ for(const [id,m] of Object.entries(z.membersById))if(![...ids].some(x=>String(x)===id)){m.active=false;m.leftWeek??=week;}
+ for(const a of members){
+  const m=z.membersById[a.id]??={joinedWeek:week,skill:clamp(rand(25,65)+(a.year-1)*10),role:'一般部員',respect:rand(30,70),active:true};
+  m.active=true;delete m.leftWeek;
+ }
+ c.members=[...ids];z.lastReconcileWeek=week;
+ clubRoles091(c,members);return c.members.length;
+}
+function clubRoles091(c,members){
+ const z=c.roster091.membersById;
+ const sorted=members.slice().sort((a,b)=>b.year-a.year||z[b.id].skill-z[a.id].skill||a.id-b.id);
+ const roles=['部長','副部長'];
+ for(const role of roles){
+  let keep=sorted.find(a=>z[a.id].role===role);
+  if(p.clubRole===role||c.role===role){for(const a of sorted)if(z[a.id].role===role)z[a.id].role='一般部員';continue;}
+  if(!keep){keep=sorted.find(a=>!roles.includes(z[a.id].role));if(keep)z[keep.id].role=role;}
+  for(const a of sorted)if(a!==keep&&z[a.id].role===role)z[a.id].role='一般部員';
+ }
+}
+function clubJoin091(personId,clubName){
+ const a=people.find(x=>x.id===personId);if(!eligible51(a)||a.role!=='生徒'||!clubName||clubName==='帰宅部')return false;
+ npc51(a);if(a.npc.club&&a.npc.club!=='帰宅部'&&a.npc.club!==clubName)return false;
+ a.npc.club=clubName;clubReconcile091();return true;
+}
+function clubLeave091(personId,reason){
+ const a=people.find(x=>x.id===personId);if(!a||a.role!=='生徒'||!a.npc)return false;
+ for(const c of p.clubs61||[]){const m=c.roster091?.membersById[personId];if(m?.active){m.active=false;m.leftWeek=week;m.reason=reason||'離脱';}c.members=c.members.filter(id=>id!==personId);}
+ a.npc.club='帰宅部';return true;
+}
+function clubReconcile091(){const c=p.clubs61?.at(-1);return c&&c.end===undefined&&c.name===p.club&&!p.retired?clubRosterSync091(c):0;}
+function clubElect091(clubName){const c=p.clubs61?.at(-1);if(!c||c.name!==clubName||c.end!==undefined||p.retired)return false;clubRosterSync091(c);return true;}
+function clubRelation091(a,c){const m=c?.roster091?.membersById[a.id];return {position:a.year>grade()?'先輩':a.year<grade()?'後輩':'同級生',respect:m?.respect??50,bond:a.bond??0};}
+const drawClubBase091=drawClub61;
+drawClub61=function(){drawClubBase091();const c=p.clubs61?.at(-1);if(!c?.roster091)return;const el=document.createElement('section');el.innerHTML='<h3>部員詳細</h3>'+[...c.members].map(id=>{const a=people.find(x=>x.id===id),m=c.roster091.membersById[id];if(!a||!m)return '';const q=clubRelation091(a,c);return '<p>'+names(a.name)+' ／ '+a.year+'年・'+q.position+' ／ '+esc(m.role)+' ／ 実力 '+m.skill+' ／ 尊敬 '+q.respect+' ／ 親密 '+q.bond+'</p>';}).join('');$('menuContent60').appendChild(el);};
+
+
+// β0.9.1 Phase 3: 25 authored club events
+const clubRows091=[["senior_form","senior","が練習の基本を実演してくれた",1,5,5,5],["senior_note","senior","から練習ノートの書き方を教わった",0,5,5,5],["senior_fail","senior","が失敗した自分に声をかけてくれた",5,5,10,5],["senior_strict","senior","から準備不足を厳しく指摘された",5,-5,-5,5],["senior_goal","senior","と次の大会や発表の目標を話し合った",5,5,5,5],["senior_tools","senior","に道具の手入れを教わった",0,5,5,5],["senior_model","senior","の練習を見て自分の課題に気づいた",1,5,0,10],["junior_intro","junior","に活動場所と準備の手順を案内した",3,5,5,0],["junior_help","junior","の苦手な作業に付き合った",3,5,10,5],["junior_question","junior","から練習方法について質問された",0,5,5,0],["junior_mistake","junior","への説明が伝わらず教え方を見直した",5,-5,-5,0],["junior_growth","junior","が以前できなかった課題を達成した",5,5,5,10],["junior_thanks","junior","から以前の助言のお礼を言われた",5,5,10,5],["conflict_plan","any","と練習方針を巡って意見が割れた",5,-5,-10,-5],["conflict_cleanup","any","と片付けの分担について揉めた",5,-5,-5,-5],["conflict_apology","any","と話し合い、以前の行き違いを解消した",5,5,10,5],["conflict_compare","any","と実力を比べられ、気まずい空気になった",5,-5,-5,0],["conflict_support","any","と部内の不満について冷静に話し合った",3,5,5,5],["role_leader","leader","から活動の進行を任された",3,5,5,5],["role_deputy","deputy","と欠席者の分担を調整した",3,5,5,0],["skill_high","high","の技術を参考に練習方法を変えた",1,5,5,10],["skill_low","low","と基礎課題を一緒に練習した",3,5,5,5],["cross_walk","cross","と活動後に駅まで歩きながら話した",5,5,10,0],["cross_memory","cross","と入部した頃の思い出を語り合った",5,5,10,5],["cross_cheer","cross","と互いの目標を応援し合った",5,5,5,5]];
+function clubCandidates091(kind){if(!active61())return [];const c=club61();return c.members.map(id=>people.find(a=>a.id===id)).filter(a=>{if(!eligible51(a))return false;const m=c.roster091.membersById[a.id];return kind==='senior'?a.year>grade():kind==='junior'?a.year<grade():kind==='cross'?a.year!==grade():kind==='leader'?m.role==='部長':kind==='deputy'?m.role==='副部長':kind==='high'?m.skill>=70:kind==='low'?m.skill<=45:true;});}
+for(const [id,kind,title,i,n,b,respect] of clubRows091){register734('091:club:'+id,'部活','部活動','運営・交流',12,()=>school()&&clubCandidates091(kind).some(a=>id!=='conflict_apology'||a.bond<20),()=>{const a=pick(clubCandidates091(kind).filter(a=>id!=='conflict_apology'||a.bond<20));if(!a)return ['部活動の準備をした','変化なし'];const c=club61(),m=c.roster091.membersById[a.id];activeActors?.push(a);bond(a,b);m.respect=clamp(m.respect+respect);if(id==='junior_growth'||id==='skill_low')m.skill=clamp(m.skill+5);change(i,n);return [a.name+title,'関係 '+(b>0?'+':'')+b+'／尊敬 '+(respect>0?'+':'')+respect];},12,0);}
+
+/* beta 0.9.1 NPC lifecycle — Phase 2. Integration: replace ONLY annual
+ * blocks in begin51/begin52 with lifecycle091() at begin51's original position.
+ * Preserve all remaining wrapper logic. Do not append a second annual hook.
+ */
+function createNpcLifecycle091(ctx) {
+  const active = a => a.role === '生徒' && a.alive !== false && !a.departed;
+  const meta = a => {
+    a.npc091 ??= {};
+    a.npc091.entryWeek ??= null;
+    a.npc091.graduatedWeek ??= a.departureReason === '卒業' ? (a.departureWeek ?? null) : null;
+    a.npc091.career ??= a.npc?.goal ?? null;
+    a.npc091.clubHistory ??= [];
+    return a.npc091;
+  };
+  function alumni() {
+    return ctx.people().filter(a => a.role === '生徒' && a.alive !== false &&
+      a.departed && a.departureReason === '卒業');
+  }
+  function lifecycle() {
+    const p = ctx.player(), w = ctx.week();
+    if (!p || !Number.isInteger(w) || w < 0) return false;
+    const y = Math.min(2, Math.floor(w / 52));
+    // Migration: unknown legacy boundary state is treated as already processed.
+    p.lifecycle091 ??= {lastAcademicYear: y};
+    const state = p.lifecycle091;
+    state.lastAcademicYear ??= y;
+    for (const a of ctx.people().filter(a => a.role === '生徒')) meta(a);
+    if (![52,104].includes(w) || state.lastAcademicYear >= y) return false;
+    if (state.lastAcademicYear !== y - 1) return false;
+    const students = ctx.people().filter(active);
+    const clubs = new Set();
+    p.classNo = ctx.classNumber(y + 1);
+    for (const a of students) {
+      ctx.ensureNpc(a);
+      const m = meta(a), club = a.npc.club;
+      if (club && club !== '帰宅部') clubs.add(club);
+      if (a.year >= 3) {
+        if (club && club !== '帰宅部') {
+          m.clubHistory.push({club, endWeek:w, reason:'卒業'});
+          ctx.leave(a.id,'卒業');
+        }
+        ctx.depart(a,'卒業');
+        m.graduatedWeek = w;
+        m.career ??= a.npc.goal ?? null;
+      } else {
+        a.year++;
+        a.classNo = ctx.classNumber(a.year);
+        // Existing birthday processing owns age.
+      }
+    }
+    for (let i=0;i<3;i++) {
+      const a=ctx.addStudent();
+      ctx.ensureNpc(a);
+      a.year=1; a.classNo=ctx.classNumber(1); a.age=15;
+      meta(a).entryWeek=w;
+      const club=a.npc.club;
+      if (club && club !== '帰宅部') {
+        clubs.add(club);
+        // Existing NPC club assignment is already authoritative.
+      }
+    }
+    ctx.rotateTeacher();
+    ctx.reconcile();
+    for (const club of clubs) ctx.elect(club);
+    state.lastAcademicYear=y;
+    return true;
+  }
+  return {lifecycle,alumni};
+}
+// Adapter for the existing classic-script lexical environment.
+function npcContext091() {
+  return {
+    player:()=>p, people:()=>people, week:()=>week,
+    classNumber:y=>classNumber082(y), ensureNpc:a=>npc51(a),
+    addStudent:()=>add('生徒'), depart:(a,r)=>depart52(a,r),
+    join:(id,c)=>clubJoin091(id,c), leave:(id,r)=>clubLeave091(id,r),
+    reconcile:()=>clubReconcile091(), elect:c=>clubElect091(c),
+    rotateTeacher:()=>{const t=people.filter(a=>a.role==='教師'&&!a.departed);
+      const h=t.find(a=>a.job==='担任'); if(h)h.job='教科担当';
+      if(t.length)pick(t).job='担任';}
+  };
+}
+function lifecycle091(){return createNpcLifecycle091(npcContext091()).lifecycle();}
+function alumni091(){return createNpcLifecycle091(npcContext091()).alumni();}
+
+// β0.9.1 Phase 3 — NPC events; load after register734 and lifecycle module.
+const npcRows091 = [
+  [
+    "welcome",
+    "新入生に校内の案内を頼まれた",
+    "new",
+    12,
+    5,
+    8
+  ],
+  [
+    "map",
+    "新入生と教室の場所を確認した",
+    "new",
+    10,
+    5,
+    8
+  ],
+  [
+    "advice",
+    "後輩から授業の予習について相談された",
+    "junior",
+    12,
+    5,
+    12
+  ],
+  [
+    "lunch",
+    "後輩と昼食を取った",
+    "junior",
+    10,
+    5,
+    10
+  ],
+  [
+    "mistake",
+    "後輩への説明がうまく伝わらなかった",
+    "junior",
+    7,
+    -5,
+    12
+  ],
+  [
+    "thanks",
+    "以前助けた後輩からお礼を言われた",
+    "closeJunior",
+    8,
+    5,
+    16
+  ],
+  [
+    "senior-note",
+    "先輩から試験対策のノートを借りた",
+    "senior",
+    12,
+    5,
+    12
+  ],
+  [
+    "senior-talk",
+    "先輩に進路の悩みを聞いてもらった",
+    "senior",
+    10,
+    5,
+    12
+  ],
+  [
+    "senior-distance",
+    "先輩との会話で緊張してしまった",
+    "senior",
+    7,
+    -5,
+    12
+  ],
+  [
+    "farewell",
+    "卒業した先輩から近況を知らせる連絡が届いた",
+    "recent",
+    10,
+    5,
+    20
+  ],
+  [
+    "career",
+    "卒業生から進学先や就職先での生活を聞いた",
+    "alumni",
+    8,
+    5,
+    24
+  ],
+  [
+    "reunion",
+    "卒業した先輩と休日に再会した",
+    "closeAlumni",
+    6,
+    10,
+    26
+  ],
+  [
+    "reply",
+    "卒業した先輩への連絡になかなか返事が来なかった",
+    "closeAlumni",
+    6,
+    -5,
+    24
+  ],
+  [
+    "memory",
+    "卒業した先輩と学校での思い出を語り合った",
+    "closeAlumni",
+    8,
+    5,
+    24
+  ],
+  [
+    "visit",
+    "卒業した先輩が部活動の様子を見に来た",
+    "clubAlumni",
+    7,
+    5,
+    24
+  ],
+  [
+    "handover",
+    "後輩と部活動の引継ぎ資料を確認した",
+    "clubJunior",
+    10,
+    5,
+    16
+  ],
+  [
+    "practice",
+    "後輩に部活動の基本を教えた",
+    "clubJunior",
+    12,
+    5,
+    12
+  ],
+  [
+    "conflict",
+    "後輩と練習方針について意見が食い違った",
+    "clubJunior",
+    7,
+    -5,
+    16
+  ],
+  [
+    "support",
+    "卒業した先輩から大会への応援メッセージが届いた",
+    "clubAlumni",
+    8,
+    5,
+    24
+  ],
+  [
+    "growth",
+    "以前教えた後輩の成長を実感した",
+    "closeJunior",
+    8,
+    5,
+    20
+  ]
+];
+function npcTargets091(mode){
+ const active=student51(), alumni=alumni091(), g=grade();
+ const junior=active.filter(a=>a.year<g), senior=active.filter(a=>a.year>g);
+ const club=p.club, inClub=club&&club!=='帰宅部'&&!p.retired;
+ const known=alumni.filter(a=>a.bond>=5);
+ const clubOld=known.filter(a=>inClub&&a.npc091?.clubHistory?.some(h=>h.club===club));
+ switch(mode){
+ case 'new':return junior.filter(a=>a.npc091?.entryWeek!=null&&week-a.npc091.entryWeek<=8);
+ case 'junior':return junior;
+ case 'closeJunior':return junior.filter(a=>a.bond>=15);
+ case 'senior':return senior;
+ case 'recent':return known.filter(a=>week-(a.npc091?.graduatedWeek??a.departureWeek??-100)<=12);
+ case 'alumni':return known;
+ case 'closeAlumni':return known.filter(a=>a.bond>=20);
+ case 'clubAlumni':return clubOld;
+ case 'clubJunior':return inClub?junior.filter(a=>a.npc?.club===club):[];
+ default:return [];
+ }
+}
+for(const [id,title,mode,w,n,cool] of npcRows091){
+ const alumniMode=['recent','alumni','closeAlumni','clubAlumni'].includes(mode);
+ const clubMode=mode.startsWith('club');
+ const major=clubMode?'部活動':alumniMode?'友情':'学校生活';
+ register734('091:npc:'+id,clubMode?'部活':alumniMode?'友情':'学校',major,alumniMode?'卒業後交流':'先輩後輩',w,
+ ()=>!!p&&week<156&&(alumniMode||school())&&npcTargets091(mode).length>0,
+ ()=>{const a=pick(npcTargets091(mode));if(!a)return ['交流の予定がなくなった','変化なし'];bond(a,n);return [a.name+'：'+title,'関係 '+(n>0?'+':'')+n];},cool,0);
+}
+
+const init091Integrated=init;init=function(){init091Integrated();lifecycle091();};
 for(let b of $('intro').querySelectorAll('button'))if(b.textContent==='前回の続き')b.onclick=resume42;
 $('start').onclick=init;last=performance.now();requestAnimationFrame(tick);
 </script></html>
