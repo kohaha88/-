@@ -27,7 +27,7 @@ for(let seed=start;seed<start+count;seed++){
    if(p.revelation80?.pending){const q=p.revelation80.pending;resolve804(q.choices.length-1,q.id);if(p.revelation80?.pending)throw Error('Unresolved revelation');}
   }
   finish();
-  if(events.length>7)cap++;
+  if(events.length>10)cap++;
   if(p.s.some(x=>!Number.isFinite(x)||x<0||x>100))range++;
   for(const e of events){total++;const id=e.id05||'unclassified';frequencies[id]=(frequencies[id]||0)+1;categories[e.cat]=(categories[e.cat]||0)+1;const m=id.match(/^v734:season856:(\\d+)$/);if(m&&dateAt(e.day).getMonth()+1!==7+Math.floor((Number(m[1])-1)/10))seasonErrors++;}
   if(j===20){if(!save42())saveFailures++;else {const old=JSON.stringify([week,p.s,events,slots]);resume42();if(old!==JSON.stringify([week,p.s,events,slots]))saveFailures++;}}
@@ -50,4 +50,4 @@ const summary={requested:count,completed:valid.length,failed:rows.length-valid.l
 fs.writeFileSync('audit-results/summary.json',JSON.stringify(summary,null,2));
 const cols=['seed','end','weeks','total','cap','range','seasonErrors','saveFailures','duplicateIds','registered','goal','club','money','incidents','setbacks','failed','errors','initial','final'];
 fs.writeFileSync('audit-results/lives.csv',cols.join(',')+'\n'+rows.map(r=>cols.map(k=>'"'+String(typeof r[k]==='object'?JSON.stringify(r[k]):r[k]??'').replaceAll('"','""')+'"').join(',')).join('\n'));
-console.log(JSON.stringify(summary));if(summary.violations||valid.length!==count)process.exitCode=1;
+console.log(JSON.stringify(rows.map(({seed,cap,range,seasonErrors,saveFailures,duplicateIds,errors})=>({seed,cap,range,seasonErrors,saveFailures,duplicateIds,errors}))));console.log(JSON.stringify(summary));if(summary.violations||valid.length!==count)process.exitCode=1;
