@@ -1761,7 +1761,7 @@ season888(8,'進路',()=>grade()===3&&college857()&&days888(8,25),say857('受験
 season888(9,'学業',()=>grade()<3&&school888()&&days888(15,31),say857('昨年のノートから理解が曖昧な箇所を探した'));
 season888(10,'青春・心境',()=>days888(20,31),say857('新年になっても日常は少しずつしか変わらないと感じた'));
 season888(11,'恋愛',()=>days888(1,13)&&(partner857()||eligible51(p.crush)),say857('バレンタインに気持ちを伝えるか迷った'));
-season888(12,'恋愛',()=>val888()&&partner857()&&p.money>=300,()=>{if(!cash63(300,'バレンタインの贈り物'))return ['贈り物を見送った','支出なし'];return friendEvent856(p.partner,'バレンタインの贈り物を渡した',5)});
+season888(12,'恋愛',()=>val888()&&partner857()&&p.money>=300,()=>{if(!cash63(-300,'バレンタインの贈り物'))return ['贈り物を見送った','支出なし'];return friendEvent856(p.partner,'バレンタインの贈り物を渡した',5)});
 season888(13,'友情',()=>val888()&&friends856().length,with857(friends856,'バレンタインに友人から小さな贈り物を受け取った'));
 season888(14,'青春・心境',val888,say857('バレンタインを普段どおり過ごした'));
 season888(15,'進路',()=>grade()===3&&college857()&&days888(1,25),say857('受験に備えて会場での過ごし方を確認した'));
@@ -1770,7 +1770,7 @@ season888(17,'学業',()=>grade()<3&&school888()&&days888(10,28),say857('学年�
 season888(18,'部活動',()=>active61()&&cold857(),say857('冬の練習で準備運動を念入りに行った'));
 season888(19,'季節・天候',()=>days888(15,29)&&outdoor856(),say857('夕方の明るさに春が近いと感じた'));
 season888(20,'健康',()=>cold857()&&school888(),say857('教室の乾燥が気になり水分を取った'));
-season888(21,'友情',()=>days888(14,14)&&friends856().length&&recent857(/バレンタイン.*受け取った/,6)&&p.money>=300,()=>{let e=logs.filter(l=>l.week>=week-6).flatMap(l=>l.events).find(e=>/バレンタイン.*受け取った/.test(e.title));let a=friends856().find(a=>e?.title.startsWith(a.name+'：'));if(!a||!cash63(300,'ホワイトデーのお返し'))return ['お返しの機会を逃した','支出なし'];return friendEvent856(a,'ホワイトデーのお返しを渡した',5)});
+season888(21,'友情',()=>days888(14,14)&&friends856().length&&recent857(/バレンタイン.*受け取った/,6)&&p.money>=300,()=>{let e=logs.filter(l=>l.week>=week-6).flatMap(l=>l.events).find(e=>/バレンタイン.*受け取った/.test(e.title));let a=friends856().find(a=>e?.title.startsWith(a.name+'：'));if(!a||!cash63(-300,'ホワイトデーのお返し'))return ['お返しの機会を逃した','支出なし'];return friendEvent856(a,'ホワイトデーのお返しを渡した',5)});
 season888(22,'部活動',()=>grade()<3&&active61()&&days888(1,24),say857('卒業する先輩から練習の工夫を聞いた'));
 season888(23,'学校生活',()=>grade()<3&&school888()&&days888(10,24),say857('来年度も同じ教室を使うのか気になった'));
 season888(24,'友情',()=>grade()<3&&school888()&&friends856().length,with857(friends856,'クラスが離れても話そうと約束した',5));
@@ -1780,6 +1780,51 @@ season888(27,'進路',()=>grade()===3&&p.goal!=='未定'&&days888(10,31),say857(
 season888(28,'部活動',()=>grade()<3&&active61()&&days888(15,31),say857('新入部員に伝える練習の基本を考えた'));
 season888(29,'家庭',()=>grade()<3&&days888(25,31)&&family857().length,with857(family857,'新年度の生活時間について相談した'));
 season888(30,'季節・天候',()=>days888(20,31)&&outdoor856(),say857('春の風を感じながらいつもの道を歩いた'));
+
+
+// beta 0.8.8 phase 3: differentiated club foundations
+const clubTypes888={
+ '団体競技':['バスケットボール','サッカー','バレー','野球','ハンドボール','ラグビー'],
+ '個人競技':['陸上','テニス','卓球','剣道','水泳','柔道','バドミントン','弓道'],
+ '発表型':['吹奏楽','軽音','放送','演劇','合唱','ダンス','茶道'],
+ '制作型':['美術','写真','文芸','新聞','華道','書道','漫画研究','料理'],
+ '競技型':['科学','将棋','パソコン']
+};
+for(const name of ['弓道','ラグビー','ダンス'])if(!sports61.includes(name))sports61.push(name);
+const clubKind888=name=>Object.keys(clubTypes888).find(k=>clubTypes888[k].includes(name.replace(/部$/,'')))||'制作型';
+const clubLabels888={
+ '団体競技':['競技技術','戦術理解','連携力'],
+ '個人競技':['競技技術','集中力','記録再現性'],
+ '発表型':['表現技術','完成度','本番対応力'],
+ '制作型':['制作技術','創造性','作品完成度'],
+ '競技型':['専門知識','判断力','実戦経験']
+};
+function clubData888(c){
+ if(!c)return null;
+ let kind=clubKind888(c.name);if(c.name==='ダンス部')kind='発表型';
+ c.sport=sports61.includes(c.name.replace(/部$/,''));
+ if(!c.v888){let skill=Number(c.skill)||0,team=Number(c.team)||50;
+ c.v888={kind,tech:clamp(skill),special:clamp(Math.round((skill+team)/2)),performance:clamp(Math.round((skill+40)/2)),motivation:clamp(50+(p.traits.includes('努力家')?20:0)-(p.traits.includes('怠惰')?20:0)),trust:clamp(team),advisor:clamp(Math.round((skill+50)/2)),fatigue:0,lastWeek:-1,activities:0,history:[],competitions:[],career:{interest:0,offers:[]}};}
+ return c.v888;
+}
+const oldClub888=club61;
+club61=function(){let c=oldClub888();if(c){clubData888(c);if(p.retired&&c.end===undefined){c.end=week;c.reason='引退';}}return c;};
+const activeOld888=active61;
+active61=function(){return activeOld888()&&club61()?.end===undefined;};
+const adjustClub888=(z,k,d)=>{z[k]=clamp(Math.round(z[k]+d));};
+const clubBegin888=begin;
+begin=function(){clubBegin888();let c=club61();if(!c||c.end!==undefined)return;let z=clubData888(c);if(z.lastWeek===week)return;z.lastWeek=week;adjustClub888(z,'fatigue',-12);if(c.injuryUntil>=week)adjustClub888(z,'fatigue',-8);if(p.suspended||p.s[4]<35)adjustClub888(z,'motivation',-2);};
+const clubGen888=generate;
+generate=function(){let c=club61(),n=events.length,skill=c?.skill||0,team=c?.team||0,practice=c?.practice||0;clubGen888();if(!c||c.end!==undefined||p.club!==c.name||events.length<=n)return;let e=events.at(-1),id=e.id05||'',m=meta71.get(id);if(m?.major!=='部活動'&&e.cat!=='部活'&&e.cat!=='部活動')return;let z=clubData888(c),t=e.title||'',bad=/失敗|不調|怪我|敗退|外れ|食い違|行き詰|疲れ|欠席/.test(t),training=c.practice>practice||/練習|制作|稽古|合奏|研究|分析/.test(t);
+ if(training&&c.injuryUntil<week&&!p.suspended){let gain=Math.max(1,Math.min(4,Math.round((z.motivation+100-z.fatigue)/65)));adjustClub888(z,'tech',bad?1:gain);adjustClub888(z,'special',bad?1:Math.max(1,gain-1));adjustClub888(z,'performance',bad?-1:1);adjustClub888(z,'fatigue',c.sport?8:4);z.activities++;}
+ if(c.team!==team)adjustClub888(z,'trust',Math.sign(c.team-team)*2);
+ if(/顧問|指導|講評/.test(t))adjustClub888(z,'advisor',bad?-2:3);
+ if(bad)adjustClub888(z,'motivation',-3);else if(/選ば|完成|成功|好成績|感謝/.test(t))adjustClub888(z,'motivation',3);
+ if(/休ん|回復|休養/.test(t))adjustClub888(z,'fatigue',-10);
+ z.history.push({week,day:day66(),id,title:t});if(z.history.length>200)z.history.shift();
+};
+const clubDraw888=drawClub61;
+drawClub61=function(){clubDraw888();let c=club61()||p.clubs61?.at(-1);if(!c)return;let z=clubData888(c),labels=clubLabels888[z.kind],el=$('menuContent60'),section=document.createElement('section');section.innerHTML='<h3>専門活動・'+esc(z.kind)+'</h3>'+[[labels[0],z.tech],[labels[1],z.special],[labels[2],z.performance],['活動意欲',z.motivation],['部員からの信頼',z.trust],['顧問からの評価',z.advisor],['疲労',z.fatigue]].map(([k,v])=>'<p>'+esc(k)+' '+v+'<progress max="100" value="'+v+'"></progress></p>').join('')+'<p>専門活動記録 '+z.activities+'回</p>';el.append(section);};
 
 for(let b of $('intro').querySelectorAll('button'))if(b.textContent==='前回の続き')b.onclick=resume42;
 $('start').onclick=init;last=performance.now();requestAnimationFrame(tick);
