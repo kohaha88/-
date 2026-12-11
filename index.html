@@ -671,7 +671,7 @@ function classify712(r){let m=meta71.get(r.id),id=r.id,raw=r.cat,major=exact712[
 for(const r of rules)meta71.set(r.id,classify712(r));
 const index712=new Map(groups71.map(g=>[g,[]]));for(const r of rules)index712.get(meta71.get(r.id).major).push(r);
 const rates712=[10,12,10,5,3,9,4,3,6,1,5,6,4,3,4,2,4,1.5,7,.5];
-function pool712(){let candidates=groups71.map((g,i)=>({g,w:rates712[i]}));for(let x of candidates){let a=arc724();if(cats724[a.main].includes(x.g))x.w*= [1.35,1.25,1.1,1.05][a.type];}while(candidates.length){let z=Math.random()*candidates.reduce((s,x)=>s+x.w,0),i=0;while(i<candidates.length-1&&(z-=candidates[i].w)>=0)i++;let g=candidates.splice(i,1)[0].g;let pool=index712.get(g).filter(r=>audit889Gate(r));if(pool.length)return pool;}return [];}
+function pool712(){let candidates=groups71.map((g,i)=>({g,w:rates712[i]*Math.pow(Math.max(1,index712.get(g).filter(r=>r.w>0).length)/80,.35)}));for(let x of candidates){let a=arc724();if(cats724[a.main].includes(x.g))x.w*= [1.35,1.25,1.1,1.05][a.type];}while(candidates.length){let z=Math.random()*candidates.reduce((s,x)=>s+x.w,0),i=0;while(i<candidates.length-1&&(z-=candidates[i].w)>=0)i++;let g=candidates.splice(i,1)[0].g;let pool=index712.get(g).filter(r=>audit889Gate(r)&&audit889Similar(r));if(pool.length)return pool;}return [];}
 
 
 // beta 0.7.2 phase 01: persistent, bounded narrative threads
@@ -941,7 +941,7 @@ function actors754(k){let a=k.endsWith('friend')?'friend':k.endsWith('family')?'
 function ok754(row){let [s,t,k,c]=row,d=day54(),m=d.getMonth()+1,n=d.getDate();if(holiday54(d)!==s||p.money<c)return false;if(k.startsWith('next')&&grade()>=3)return false;if(k.startsWith('yearend')&&m!==12)return false;if(k.startsWith('new')&&m!==1)return false;if(k.startsWith('xmas')&&!(m===12&&n<=25))return false;if(k==='late'&&!(m===8&&n>=20))return false;if(k==='exam'&&(grade()!==3||!['大学','短大','専門学校'].includes(p.goal)))return false;if(k==='job'&&!eco63().job)return false;if(k==='hobby'&&!Object.values(life64().hobbies).some(h=>h.active!==false))return false;if(k==='rain'&&!['雨','大雨','雷雨','台風'].includes(weather66()[day66()]))return false;if(k.endsWith('club')&&(p.club==='帰宅部'||p.retired||p.suspended||p.s[4]<45))return false;if(/(friend|family|partner)$/.test(k)&&!actors754(k).length)return false;if(/(friend|partner)$/.test(k)&&(p.suspended||p.s[4]<40))return false;return true}
 for(let [i,row] of rows754.entries()){let [s,t,k,c,d]=row,id='v754:'+i;rule(id,s,24,()=>ok754(row),()=>{let a=pick(actors754(k));if(a)activeActors.push(a);if(c)cash63(-c,t);if(d)change(5,d);return [(a?a.name+'：':'')+t,c?'所持金 -'+c+'円':'変化なし']},12);meta71.set(id,{major:'季節・天候',middle:s,minor:t,legacy:false});index712.get('季節・天候').push(rules.at(-1));rarityMap[id]=0;}
 // Use a bounded share of normal event draws, never create additional slots.
-const pool754=pool712;pool712=function(){if(holiday54(day54())&&Math.random()<.28){let a=rules.filter(r=>r.id.startsWith('v754:')&&r.ok()&&(seen[r.id]==null||week-seen[r.id]>=r.cool));if(a.length)return a}return pool754()};
+const pool754=pool712;pool712=function(){if(holiday54(day54())&&Math.random()<.28){let a=rules.filter(r=>r.id.startsWith('v754:')&&audit889Gate(r)&&audit889Similar(r));if(a.length)return a}return pool754()};
 // Follow-up experiences after the break, through the existing derivation engine.
 for(let [i,t] of [[2,'夏祭りの写真を見返した'],[13,'休暇中の課題の進み具合を振り返った'],[26,'休暇中に会えなかった友人と近況を話した'],[32,'年末の挨拶の続きを話した'],[49,'新学年になって以前の約束を思い出した'],[63,'連休の写真を見返した']]){let source='v754:'+i,kind=[2,26,32,49,63].includes(i)?'friend':'plain',key='holiday754_'+i,id='v751:'+key;branches751[source]={prob:.45,min:1,max:4,kind,next:[[key,t,0]]};let parent=rules.find(r=>r.id===source);rule(id,parent.cat,0,()=>false,()=>[t,'変化なし'],12);meta71.set(id,{major:'季節・天候',middle:'休暇後の派生経験',minor:t,legacy:false});index712.get('季節・天候').push(rules.at(-1));rarityMap[id]=0;}
 
@@ -954,7 +954,7 @@ for(let [i,r] of rows755.entries()){let [cat,major,k,t]=r,id='v755:'+i;rule(id,c
 const recovery755=[['学業','分からなかった部分を少しずつ確認した','勉強の悩みはまだ残っていた'],['友情','友人との接し方を考え直した','以前の気まずさが少し残っていた'],['恋愛','相手と落ち着いて気持ちを話した','気持ちの整理にはもう少し時間が必要だった'],['部活動','自分にできる練習を続けた','練習への迷いが残っていた'],['家庭','家族との距離の取り方を考えた','家族との意見の違いは残った'],['経済','今ある物で工夫することにした','欲しい物はしばらく見送った'],['健康','休息を取って気分を整えた','疲れが抜けきらないと感じた'],['SNS','ネットから離れる時間を作った','以前の投稿がまだ気になった'],['進路','進路の情報を整理し直した','将来についての迷いが続いた']];
 for(let [j,[major,a,b]] of recovery755.entries()){let group=rows755.map((r,i)=>[r,i]).filter(([r])=>r[1]===major);let next=[[`neg755_${j}a`,a,0],[`neg755_${j}b`,b,0]];for(let [key,t] of next){let id='v751:'+key;rule(id,group[0][0][0],0,()=>false,()=>[t,'変化なし'],8);meta71.set(id,{major,middle:'悩みのその後',minor:t,legacy:false});index712.get(major).push(rules.at(-1));rarityMap[id]=0;}for(let [r,i] of group)branches751['v755:'+i]={prob:.55,min:1,max:4,kind:r[2],next};}
 const begin755=begin;begin=function(){neg755().count=0;begin755()};
-const pool755=pool712;pool712=function(){if(Math.random()<.12){let a=rules.filter(r=>r.id.startsWith('v755:')&&r.ok()&&(seen[r.id]==null||week-seen[r.id]>=r.cool));if(a.length)return a}return pool755()};
+const pool755=pool712;pool712=function(){if(Math.random()<.12){let a=rules.filter(r=>r.id.startsWith('v755:')&&audit889Gate(r)&&audit889Similar(r));if(a.length)return a}return pool755()};
 const snap755=snapshot68;snapshot68=function(){let r=snap755();r.neg755=structuredClone(neg755());return r};
 
 // β0.8: revelation foundation; choices replace an eligible ordinary slot.
@@ -1384,7 +1384,7 @@ lifeQuality832=function(){let z=oldQuality8323();if(z.repair&&(week-z.repair.wee
 const restStart8323=rules.find(r=>r.id==='v734:quality832:rest'),restEnd8323=rules.find(r=>r.id==='v734:quality832:restResult');
 const restRun8323=restStart8323.run;restStart8323.run=function(){let v=restRun8323();lifeQuality832().restWeek=week;return v;};
 const restOk8323=restEnd8323.ok;restEnd8323.ok=()=>restOk8323()&&week>(lifeQuality832().restWeek??week-1);
-const oldPool8323=pool712;pool712=function(){return oldPool8323().filter(r=>{let g=auditGroups832[r.id];if(!g)return true;let gap=g.startsWith('calendar:')?1:2;let pass=!Object.keys(auditGroups832).some(id=>auditGroups832[id]===g&&seen[id]!==undefined&&week-seen[id]<gap);if(!pass)audit889Hit(r.id,'similarity');return pass;});};
+function audit889Similar(r){let g=auditGroups832[r.id];if(!g)return true;let gap=g.startsWith('calendar:')?1:2;let pass=!Object.keys(auditGroups832).some(id=>auditGroups832[id]===g&&seen[id]!==undefined&&week-seen[id]<gap);if(!pass)audit889Hit(r.id,'similarity');return pass;}
 
 
 // β0.8.4 PHASE 01: outcome-driven changes, no target-value correction.
@@ -1901,6 +1901,8 @@ drawClub61=function(){clubDraw888();let c=club61()||p.clubs61?.at(-1);if(!c)retu
 
 
 // beta 0.8.9 phase 3: opt-in diagnostic counters; no save persistence
+// Phase 6: normalize the orphan category into its existing parent.
+{let orphan=index712.get('学校の動物')||[];for(const r of orphan){meta71.get(r.id).major='ペット';index712.get('ペット').push(r);}index712.delete('学校の動物');}
 let audit889=null;
 function audit889Hit(id,key){if(!audit889)return;let row=audit889.rows[id]??=(Object.create(null));row[key]=(row[key]||0)+1;}
 function audit889Gate(r){audit889Hit(r.id,'examined');if(seen[r.id]!==undefined&&week-seen[r.id]<r.cool){audit889Hit(r.id,'cooldown');return false;}if(!(r.w>0)){audit889Hit(r.id,'weight');return false;}if(['部活','学校','学業・日常','学業'].includes(r.cat)&&!school()){audit889Hit(r.id,'school');return false;}let ok=r.ok();audit889Hit(r.id,ok?'eligible':'condition');return ok;}
