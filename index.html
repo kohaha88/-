@@ -1939,6 +1939,15 @@ const postNames090=post65;post65=function(id,body,source=null){let a=user65(id);
 const spendNames090={0:[10,11,13,19],2:[1,5],10:[0,2,6,7,8],13:[3,4,9]};
 for(const [k,indices] of Object.entries(spendNames090)){let r=byId('v63:spend'+k),old=r.run;r.run=function(){let a=old();if(a[0]===spendRows63[k][0])a[0]='「'+extra090.products[pick(indices)]+'」を購入した';return a;};}
 
+
+const region0903=[
+['都市部',8,35,['徒歩','自転車','電車','バス']],['郊外',15,55,['徒歩','自転車','電車','バス']],['地方都市',10,45,['徒歩','自転車','バス','電車']],['農村',15,60,['自転車','バス','徒歩']],['山間部',20,70,['バス','自転車']],['離島',10,45,['徒歩','自転車','バス']]];
+function living0903(){if(p.living0903)return p.living0903;let school=ensureSchool082(),life=schoolLife082(),r=region0903.find(x=>x[0]===school.region)||region0903[2],town=names090.region.find(n=>school.name.includes(n))||pick(names090.region),mode=r[3].includes(life.commute)?life.commute:pick(r[3]),minutes=rand(r[1],r[2]);if(mode==='徒歩')minutes=Math.min(minutes,35);if(mode==='自転車')minutes=Math.min(minutes,45);let fare=mode==='電車'?rand(15,40)*10:mode==='バス'?rand(18,35)*10:0;let facilities=[{kind:'自宅',name:town+'住宅地区',minutes:0},{kind:'学校',name:school.name,minutes},{kind:'コンビニ',name:'ポッケマート',minutes:rand(3,15)},{kind:'飲食店',name:pick(['珈琲余韻','麺屋ごう','キッチンまつだ','ぱんの樹']),minutes:rand(5,25)},{kind:'公園',name:town+'中央公園',minutes:rand(5,25)},{kind:'図書館',name:town+'図書館',minutes:rand(10,40)}];if(mode==='電車'||['都市部','郊外','地方都市'].includes(school.region))facilities.push({kind:'駅',name:town+'駅',minutes:rand(5,20)});if(mode==='バス')facilities.push({kind:'バス停',name:town+'住宅前',minutes:rand(2,8)});return p.living0903={version:1,town,region:school.region,mode,minutes,fare,facilities};}
+const initLiving0903=init;init=function(){initLiving0903();living0903();};
+const beginLiving0903=begin;begin=function(){living0903();beginLiving0903();};
+function drawLiving0903(){let z=living0903(),job=eco63().job;let rows=z.facilities.slice();if(job)rows.push({kind:'勤務先',name:job.name,minutes:null});$('menuContent60').innerHTML='<button id="back60">← メニュー</button><h2>生活圏</h2><p>'+esc(z.town)+' ／ '+esc(z.region)+'</p><h3>通学</h3><p>'+esc(z.mode)+'・片道約'+z.minutes+'分 ／ 片道運賃 '+z.fare+'円</p><p>運賃は参考値（自動徴収なし）</p><h3>主な施設</h3>'+rows.map(x=>'<article><b>'+esc(x.kind)+'：'+esc(x.name)+'</b><p>'+(x.minutes==null?'所要時間未設定':'自宅から約'+x.minutes+'分')+'</p></article>').join('');$('back60').onclick=drawMenu60;}
+const menuLiving0903=drawMenu60;drawMenu60=function(){menuLiving0903();let b=document.createElement('button');b.textContent='生活圏・通学';b.onclick=drawLiving0903;$('menuContent60').appendChild(b);};
+
 for(let b of $('intro').querySelectorAll('button'))if(b.textContent==='前回の続き')b.onclick=resume42;
 $('start').onclick=init;last=performance.now();requestAnimationFrame(tick);
 </script></html>
