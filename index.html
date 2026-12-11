@@ -2357,4 +2357,16 @@ function profile0911(){
 const init091Integrated=init;init=function(){let old=p;init091Integrated();if(p!==old){lifecycle091();if(p.initialAudit0911){p.initialAudit0911.friends=friends58().length;p.initialAudit0911.classNo=p.classNo;p.initialAudit0911.school=p.school082.name;profile0911();}save42();}};
 for(let b of $('intro').querySelectorAll('button'))if(b.textContent==='前回の続き')b.onclick=resume42;
 $('start').onclick=init;last=performance.now();requestAnimationFrame(tick);
+
+// beta 0.9.1.2 phase 1 — external game launcher, independent storage.
+const michirenURL0912='https://michi-no-renkinjutsushi.floot.app/';
+function drawMichiren0912(){
+ const el=$('menuContent60');
+ el.innerHTML='<button id="backMichiren0912">← メニュー</button><h2>未知の錬金術師</h2><p>素材を調合し、錬金術書を発見しながら工房を営むゲーム。</p><p>#みちれん</p><p>別タブで起動します。青春群像は停止したままです。戻った後、メニューを閉じると元の進行状態に戻ります。</p><p>セーブデータはそれぞれのゲームで独立しています。</p><a id="launchMichiren0912" href="'+michirenURL0912+'" target="_blank" rel="noopener noreferrer">未知の錬金術師をプレイする ↗</a><p id="michirenStatus0912" role="status"></p>';
+ $('backMichiren0912').onclick=drawMenu60;
+ $('launchMichiren0912').addEventListener('click',()=>{paused=true;let ok=!p||save42();$('michirenStatus0912').textContent=ok?'別タブで開きます。':'青春群像の保存に失敗しました。現在のタブを閉じないでください。';});
+}
+const menuMichiren0912=drawMenu60;
+drawMenu60=function(){menuMichiren0912();const a=$('menuContent60').querySelector('[data-menu60="arcana07"]');if(!a)return;const b=document.createElement('button');b.dataset.menu60='michiren0912';b.innerHTML='<span class="app67" style="background:#79552d;color:white"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6 M10 3v7l-5 8q-1 3 2 3h10q3 0 2-3l-5-8V3 M8 15h8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><span>未知の錬金術師</span>';b.onclick=drawMichiren0912;a.parentElement.appendChild(b);};
+
 </script></html>
