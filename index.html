@@ -2445,4 +2445,12 @@ registerDecision093('social','友情',()=>school()&&people.some(a=>a.role==='生
 {key:'alone',score:-axis093(0)+axis093(7)*.5,run:()=>['休み時間は一人で過ごすことにした','変化なし']}];});
 const drawDecision093=drawMind723;drawMind723=function(){drawDecision093();let z=p.decision093,s=document.createElement('section');s.innerHTML='<h3>最近の自律的な判断</h3>'+((z?.history||[]).slice(-12).reverse().map(x=>'<p>第'+(x.week+1)+'週 '+esc(x.title)+'</p>').join('')||'<p>まだ記録はありません。</p>');$('menuContent60').append(s);};
 
+
+/* Phase 1: preserve legacy IDs and downstream effects; vary only voluntary action frequency. */
+const voluntary093={study:[5,'努力',1],review:[5,'努力',1],read:[4,'自己表現',1],walk:[4,'自由',1],style:[6,'自己表現',1],exercise:[5,'努力',1],careerprep:[2,'努力',1],chat:[0,'友情',1],outing:[0,'友情',1],confess:[1,'挑戦',1],closer:[0,'友情',1],reconcile:[3,'友情',1],join:[1,'挑戦',1],practice:[5,'努力',1],quit:[5,'努力',-1],talk:[6,'挑戦',1],support:[3,'安定',1],art:[4,'自己表現',1],sleepwell:[7,'安定',1],rest:[7,'安定',1]};
+const priorWeight093=weight723;
+weight723=function(r){let base=priorWeight093(r),spec=voluntary093[r.id];if(!spec)return base;let [axis,value,sign]=spec,m=mind723(p),score=sign*(m.current[axis]-50+(m.values[value]||0)*.2);return base*Math.max(.65,Math.min(1.4,1+score/100));};
+function reflectDecision093(id,key){let m=mind723(p),z=decisionState093(),spec=({study:{study:[5,'努力'],rest:[7,'安定']},free:{new:[4,'挑戦'],familiar:[7,'安定']},social:{talk:[0,'友情'],alone:[7,'自由']}})[id]?.[key];if(!spec)return;let [axis,value]=spec;z.reflection??={};let k=id+':'+key,n=z.reflection[k]=(z.reflection[k]||0)+1;if(n%4===0){m.current[axis]=clamp(m.current[axis]+1);m.values[value]=Math.min(100,(m.values[value]||0)+1);}}
+for(const id of ['study','free','social']){let r=rules.find(x=>x.id==='v734:decision093:'+id);if(!r)throw Error('Missing decision '+id);let old=r.run;r.run=()=>{let out=old(),x=decisionState093().history.at(-1);if(x?.id===id)reflectDecision093(id,x.choice);return out;};}
+
 </script></html>
