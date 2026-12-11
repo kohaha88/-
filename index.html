@@ -1927,6 +1927,18 @@ const extra090={"surname":["雨宮","久世","佐伯","鳥越","瀬尾","真壁"
 for(const [target,source] of [[surnames,extra090.surname],[male,extra090.male],[female,extra090.female]])for(const n of source)if(!target.includes(n))target.push(n);
 const schoolName090=makeSchool082;makeSchool082=function(...args){let a=schoolName090(...args);let pool=extra090.school.filter(n=>n.startsWith(a.owner)&&((a.department==='普通科'||a.department==='総合科')?!/工業|商業|農業/.test(n):n.includes(a.department.replace('科',''))));if(pool.length&&Math.random()<.35)a.name=pick(pool);return a;};
 
+
+const catalog090={...names090,...extra090};
+const storeGroups090=[['珈琲余韻','茶房こまち','FLAT'],['ポッケマート','ナナイロ薬局'],['フレッシュ大和'],['たけうち書房','トレカ基地','GAMEPORT'],['麺屋ごう','キッチンまつだ','ぱんの樹','肉汁食堂','まる福','ハンバーグ研究所'],['歌い場','ハコニワ','CUT&GO','リユース番地','自転車のサカイ']];
+function worldNames090(){return p.worldNames090??={facility:extra090.facility.slice(),shops:names090.shops.slice(),products:extra090.products.slice(),works:names090.works.slice(),artists:extra090.artists.slice(),songs:extra090.songs.slice(),higher:extra090.higher.slice()};}
+const initNames090=init;init=function(){initNames090();worldNames090();};
+const schoolFinal090=makeSchool082;makeSchool082=function(...args){let a=schoolFinal090(...args);if(a.owner==='私立'&&a.department==='普通科'&&Math.random()<.3)a.name='私立'+pick(names090.privateSchool)+'高等学校';return a;};
+const beginNames090=begin;begin=function(){worldNames090();beginNames090();let z=eco63();if(z.application&&!z.application.named090){let i=jobs63.indexOf(z.application.name);if(i>=0){z.application.name=pick(storeGroups090[i]);z.application.named090=true;}}};
+const resultNames090=result64;result64=function(){let t=resultNames090(),z=life64();if(z.applied&&!z.school090&&/合格/.test(t)&&!/不合格/.test(t)){let path=z.applied.path;if(/大学|専門/.test(path)){let pool=extra090.higher.filter(n=>path.includes('専門')?n.includes('専門'):!n.includes('専門'));z.school090=pick(pool);z.result=t+'（'+z.school090+'）';p.outcome=z.result;return z.result;}}return t;};
+const postNames090=post65;post65=function(id,body,source=null){let a=user65(id);if(typeof id==='string'&&id.startsWith('public')&&a&&!a.arcana&&Math.random()<.35){let z=worldNames090();if(a.topic===0||a.topic===1)body='「'+pick(z.works)+'」の感想を読んでいた。';if(a.topic===2)body=pick(z.artists)+'の「'+pick(z.songs)+'」を聴いた。';if(a.topic===6)body=pick(z.shops)+'が気になっている。';}return postNames090(id,body,source);};
+const spendNames090={0:[10,11,13,19],2:[1,5],10:[0,2,6,7,8],13:[3,4,9]};
+for(const [k,indices] of Object.entries(spendNames090)){let r=byId('v63:spend'+k),old=r.run;r.run=function(){let a=old();if(a[0]===spendRows63[k][0])a[0]='「'+extra090.products[pick(indices)]+'」を購入した';return a;};}
+
 for(let b of $('intro').querySelectorAll('button'))if(b.textContent==='前回の続き')b.onclick=resume42;
 $('start').onclick=init;last=performance.now();requestAnimationFrame(tick);
 </script></html>
