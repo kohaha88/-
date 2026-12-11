@@ -1,0 +1,340 @@
+{
+  "count": 2132,
+  "unique": 2132,
+  "out": [
+    {
+      "week": 155,
+      "end": "卒業",
+      "max": 8,
+      "checks": [
+        {
+          "week": 52,
+          "correct": true,
+          "idempotent": true,
+          "alumni": 1,
+          "club": 2
+        },
+        {
+          "week": 104,
+          "correct": true,
+          "idempotent": true,
+          "alumni": 2,
+          "club": 2
+        }
+      ]
+    },
+    {
+      "week": 155,
+      "end": "卒業",
+      "max": 5,
+      "checks": [
+        {
+          "week": 52,
+          "correct": true,
+          "idempotent": true,
+          "alumni": 1,
+          "club": 3
+        },
+        {
+          "week": 104,
+          "correct": true,
+          "idempotent": true,
+          "alumni": 2,
+          "club": 4
+        }
+      ]
+    },
+    {
+      "week": 155,
+      "end": "卒業",
+      "max": 6,
+      "checks": [
+        {
+          "week": 52,
+          "correct": true,
+          "idempotent": true,
+          "alumni": 1,
+          "club": 3
+        },
+        {
+          "week": 104,
+          "correct": true,
+          "idempotent": true,
+          "alumni": 2,
+          "club": 2
+        }
+      ]
+    },
+    {
+      "week": 155,
+      "end": "卒業",
+      "max": 9,
+      "checks": [
+        {
+          "week": 52,
+          "correct": true,
+          "idempotent": true,
+          "alumni": 1,
+          "club": 2
+        },
+        {
+          "week": 104,
+          "correct": true,
+          "idempotent": true,
+          "alumni": 2,
+          "club": 1
+        }
+      ]
+    },
+    {
+      "week": 155,
+      "end": "卒業延期",
+      "max": 9,
+      "checks": [
+        {
+          "week": 52,
+          "correct": true,
+          "idempotent": true,
+          "alumni": 1,
+          "club": 5
+        },
+        {
+          "week": 104,
+          "correct": true,
+          "idempotent": true,
+          "alumni": 2,
+          "club": 5
+        }
+      ]
+    },
+    {
+      "week": 155,
+      "end": "卒業",
+      "max": 6,
+      "checks": [
+        {
+          "week": 52,
+          "correct": true,
+          "idempotent": true,
+          "alumni": 1,
+          "club": 5
+        },
+        {
+          "week": 104,
+          "correct": true,
+          "idempotent": true,
+          "alumni": 2,
+          "club": 4
+        }
+      ]
+    },
+    {
+      "week": 155,
+      "end": "卒業",
+      "max": 6,
+      "checks": [
+        {
+          "week": 52,
+          "correct": true,
+          "idempotent": true,
+          "alumni": 1,
+          "club": 2
+        },
+        {
+          "week": 104,
+          "correct": true,
+          "idempotent": true,
+          "alumni": 2,
+          "club": 1
+        }
+      ]
+    },
+    {
+      "week": 155,
+      "end": "卒業延期",
+      "max": 8,
+      "checks": [
+        {
+          "week": 52,
+          "correct": true,
+          "idempotent": true,
+          "alumni": 1,
+          "club": 3
+        },
+        {
+          "week": 104,
+          "correct": true,
+          "idempotent": true,
+          "alumni": 2,
+          "club": 2
+        }
+      ]
+    },
+    {
+      "week": 155,
+      "end": "卒業",
+      "max": 8,
+      "checks": [
+        {
+          "week": 52,
+          "correct": true,
+          "idempotent": true,
+          "alumni": 1,
+          "club": 0
+        },
+        {
+          "week": 104,
+          "correct": true,
+          "idempotent": true,
+          "alumni": 2,
+          "club": 2
+        }
+      ]
+    },
+    {
+      "week": 155,
+      "end": "卒業",
+      "max": 5,
+      "checks": [
+        {
+          "week": 52,
+          "correct": true,
+          "idempotent": true,
+          "alumni": 1,
+          "club": 2
+        },
+        {
+          "week": 104,
+          "correct": true,
+          "idempotent": true,
+          "alumni": 2,
+          "club": 2
+        }
+      ]
+    }
+  ],
+  "target": [
+    {
+      "id": "v734:091:npc:welcome",
+      "ok": false,
+      "result": null
+    },
+    {
+      "id": "v734:091:npc:map",
+      "ok": false,
+      "result": null
+    },
+    {
+      "id": "v734:091:npc:advice",
+      "ok": false,
+      "result": null
+    },
+    {
+      "id": "v734:091:npc:lunch",
+      "ok": false,
+      "result": null
+    },
+    {
+      "id": "v734:091:npc:mistake",
+      "ok": false,
+      "result": null
+    },
+    {
+      "id": "v734:091:npc:thanks",
+      "ok": false,
+      "result": null
+    },
+    {
+      "id": "v734:091:npc:senior-note",
+      "ok": false,
+      "result": null
+    },
+    {
+      "id": "v734:091:npc:senior-talk",
+      "ok": false,
+      "result": null
+    },
+    {
+      "id": "v734:091:npc:senior-distance",
+      "ok": false,
+      "result": null
+    },
+    {
+      "id": "v734:091:npc:farewell",
+      "ok": true,
+      "result": [
+        "大竹 央太：卒業した先輩から近況を知らせる連絡が届いた",
+        "関係 +5"
+      ]
+    },
+    {
+      "id": "v734:091:npc:career",
+      "ok": true,
+      "result": [
+        "大竹 央太：卒業生から進学先や就職先での生活を聞いた",
+        "関係 +5"
+      ]
+    },
+    {
+      "id": "v734:091:npc:reunion",
+      "ok": true,
+      "result": [
+        "大竹 央太：卒業した先輩と休日に再会した",
+        "関係 +10"
+      ]
+    },
+    {
+      "id": "v734:091:npc:reply",
+      "ok": true,
+      "result": [
+        "大竹 央太：卒業した先輩への連絡になかなか返事が来なかった",
+        "関係 -5"
+      ]
+    },
+    {
+      "id": "v734:091:npc:memory",
+      "ok": true,
+      "result": [
+        "大竹 央太：卒業した先輩と学校での思い出を語り合った",
+        "関係 +5"
+      ]
+    },
+    {
+      "id": "v734:091:npc:visit",
+      "ok": true,
+      "result": [
+        "大竹 央太：卒業した先輩が部活動の様子を見に来た",
+        "関係 +5"
+      ]
+    },
+    {
+      "id": "v734:091:npc:handover",
+      "ok": false,
+      "result": null
+    },
+    {
+      "id": "v734:091:npc:practice",
+      "ok": false,
+      "result": null
+    },
+    {
+      "id": "v734:091:npc:conflict",
+      "ok": false,
+      "result": null
+    },
+    {
+      "id": "v734:091:npc:support",
+      "ok": true,
+      "result": [
+        "大竹 央太：卒業した先輩から大会への応援メッセージが届いた",
+        "関係 +5"
+      ]
+    },
+    {
+      "id": "v734:091:npc:growth",
+      "ok": false,
+      "result": null
+    }
+  ],
+  "method": "mock DOM, direct weekly loop and targeted predicates"
+}
