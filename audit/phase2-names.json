@@ -1,0 +1,468 @@
+{
+  "data": {
+    "sns": [
+      {
+        "name": "さえ",
+        "handle": "sae",
+        "topic": 4
+      },
+      {
+        "name": "低音担当",
+        "handle": "bassroom",
+        "topic": 2
+      },
+      {
+        "name": "積読が減らない",
+        "handle": "unreadstack",
+        "topic": 1
+      },
+      {
+        "name": "白米派",
+        "handle": "ricefirst",
+        "topic": 6
+      },
+      {
+        "name": "まだ下書き",
+        "handle": "roughsketch",
+        "topic": 5
+      },
+      {
+        "name": "帰宅したい",
+        "handle": "headinghome",
+        "topic": 7
+      },
+      {
+        "name": "三脚忘れた",
+        "handle": "tripodless",
+        "topic": 5
+      },
+      {
+        "name": "たまご豆腐",
+        "handle": "softtofu",
+        "topic": 6
+      },
+      {
+        "name": "しば",
+        "handle": "shibainu",
+        "topic": 7
+      },
+      {
+        "name": "mio",
+        "handle": "miolog",
+        "topic": 7
+      },
+      {
+        "name": "左利きの補欠",
+        "handle": "leftbench",
+        "topic": 3
+      },
+      {
+        "name": "ぬるま湯",
+        "handle": "lukewarm",
+        "topic": 7
+      },
+      {
+        "name": "前髪迷子",
+        "handle": "bangslost",
+        "topic": 7
+      },
+      {
+        "name": "ポテサラ",
+        "handle": "potatosalad",
+        "topic": 6
+      },
+      {
+        "name": "限界理系",
+        "handle": "labfatigue",
+        "topic": 4
+      },
+      {
+        "name": "のり弁",
+        "handle": "noriben",
+        "topic": 6
+      },
+      {
+        "name": "無糖",
+        "handle": "unsweetened",
+        "topic": 6
+      },
+      {
+        "name": "六弦",
+        "handle": "sixstrings",
+        "topic": 2
+      },
+      {
+        "name": "かにぱん",
+        "handle": "crabbread",
+        "topic": 6
+      },
+      {
+        "name": "各駅停車",
+        "handle": "localtrain",
+        "topic": 7
+      },
+      {
+        "name": "机の引き出し",
+        "handle": "deskdrawer",
+        "topic": 1
+      },
+      {
+        "name": "積みプラの人",
+        "handle": "kitbacklog",
+        "topic": 5
+      },
+      {
+        "name": "セーブ忘れ",
+        "handle": "nosave",
+        "topic": 0
+      },
+      {
+        "name": "回復役希望",
+        "handle": "healplease",
+        "topic": 0
+      },
+      {
+        "name": "寝坊常習犯",
+        "handle": "lateagain",
+        "topic": 7
+      },
+      {
+        "name": "なつめ",
+        "handle": "jujube",
+        "topic": 1
+      },
+      {
+        "name": "犬派の猫飼い",
+        "handle": "catanddog",
+        "topic": 7
+      },
+      {
+        "name": "右折が苦手",
+        "handle": "rightturn",
+        "topic": 7
+      },
+      {
+        "name": "譜面台",
+        "handle": "musicstand",
+        "topic": 2
+      },
+      {
+        "name": "雨天中止",
+        "handle": "raincheck",
+        "topic": 3
+      },
+      {
+        "name": "古本のしおり",
+        "handle": "oldbookmark",
+        "topic": 1
+      },
+      {
+        "name": "数学の余白",
+        "handle": "mathmargin",
+        "topic": 4
+      },
+      {
+        "name": "靴ひも結び直す",
+        "handle": "laces",
+        "topic": 3
+      },
+      {
+        "name": "焼きそば係",
+        "handle": "noodlecrew",
+        "topic": 6
+      },
+      {
+        "name": "昼休みだけ",
+        "handle": "lunchbreak",
+        "topic": 7
+      },
+      {
+        "name": "ボス前で休憩",
+        "handle": "bossbreak",
+        "topic": 0
+      },
+      {
+        "name": "フィルム残り一枚",
+        "handle": "lastframe",
+        "topic": 5
+      },
+      {
+        "name": "単語帳の裏",
+        "handle": "wordcard",
+        "topic": 4
+      },
+      {
+        "name": "耳コピ練習中",
+        "handle": "byear",
+        "topic": 2
+      },
+      {
+        "name": "体育館の隅",
+        "handle": "gymcorner",
+        "topic": 3
+      }
+    ],
+    "region": [
+      "三ヶ瀬",
+      "小野川",
+      "久森",
+      "高嶺",
+      "白津",
+      "浜代",
+      "稲野",
+      "大庭",
+      "桐ヶ丘",
+      "常盤台"
+    ],
+    "privateSchool": [
+      "修文館",
+      "敬明学園",
+      "桐ヶ丘学院",
+      "大庭学園",
+      "常盤台学園"
+    ],
+    "shops": [
+      "珈琲余韻",
+      "麺屋ごう",
+      "キッチンまつだ",
+      "ぱんの樹",
+      "肉汁食堂",
+      "まる福",
+      "FLAT",
+      "茶房こまち",
+      "ハンバーグ研究所",
+      "ポッケマート",
+      "フレッシュ大和",
+      "たけうち書房",
+      "GAMEPORT",
+      "歌い場",
+      "ハコニワ",
+      "トレカ基地",
+      "CUT&GO",
+      "ナナイロ薬局",
+      "リユース番地",
+      "自転車のサカイ"
+    ],
+    "works": [
+      "BREAK LINE",
+      "まめ島ぐらし",
+      "討鬼録",
+      "勇者、休業中。",
+      "リズパレ！",
+      "午前2時の来客",
+      "NEXRIDE",
+      "ひとくち王国",
+      "盤上の怪物",
+      "あと一球",
+      "となりの席は空いている",
+      "先輩、それは反則です",
+      "四畳半防衛隊",
+      "鉄殻のオルド",
+      "海底郵便局",
+      "神様は留守です",
+      "逆光ランナー",
+      "君の知らない水曜日",
+      "404号室",
+      "ぼくらの文化祭前夜"
+    ]
+  },
+  "test": {
+    "public": [
+      [
+        "雨天中止",
+        "raincheck"
+      ],
+      [
+        "前髪迷子",
+        "bangslost"
+      ],
+      [
+        "積みプラの人",
+        "kitbacklog"
+      ],
+      [
+        "のり弁",
+        "noriben"
+      ],
+      [
+        "犬派の猫飼い",
+        "catanddog"
+      ],
+      [
+        "さえ",
+        "sae"
+      ],
+      [
+        "三脚忘れた",
+        "tripodless"
+      ],
+      [
+        "靴ひも結び直す",
+        "laces"
+      ],
+      [
+        "体育館の隅",
+        "gymcorner"
+      ],
+      [
+        "しば",
+        "shibainu"
+      ],
+      [
+        "たまご豆腐",
+        "softtofu"
+      ],
+      [
+        "昼休みだけ",
+        "lunchbreak"
+      ],
+      [
+        "寝坊常習犯",
+        "lateagain"
+      ],
+      [
+        "ポテサラ",
+        "potatosalad"
+      ],
+      [
+        "六弦",
+        "sixstrings"
+      ],
+      [
+        "フィルム残り一枚",
+        "lastframe"
+      ],
+      [
+        "白米派",
+        "ricefirst"
+      ],
+      [
+        "セーブ忘れ",
+        "nosave"
+      ],
+      [
+        "帰宅したい",
+        "headinghome"
+      ],
+      [
+        "ぬるま湯",
+        "lukewarm"
+      ],
+      [
+        "机の引き出し",
+        "deskdrawer"
+      ],
+      [
+        "各駅停車",
+        "localtrain"
+      ],
+      [
+        "譜面台",
+        "musicstand"
+      ],
+      [
+        "低音担当",
+        "bassroom"
+      ],
+      [
+        "遺物蒐集録",
+        "relicnotes"
+      ],
+      [
+        "こはくの輪",
+        "ambercircle"
+      ],
+      [
+        "夜更けの収集家",
+        "latecollector"
+      ]
+    ],
+    "npc": [
+      [
+        "無糖",
+        "unsweetened"
+      ],
+      [
+        "まだ下書き",
+        "roughsketch"
+      ],
+      [
+        "左利きの補欠",
+        "leftbench"
+      ],
+      [
+        "耳コピ練習中",
+        "byear"
+      ],
+      [
+        "水瀬 悠生",
+        ""
+      ],
+      [
+        "ボス前で休憩",
+        "bossbreak"
+      ],
+      [
+        "古本のしおり",
+        "oldbookmark"
+      ],
+      [
+        "土井 心春",
+        ""
+      ],
+      [
+        "限界理系",
+        "labfatigue"
+      ],
+      [
+        "回復役希望",
+        "healplease"
+      ]
+    ],
+    "rules": 2057,
+    "unique": 27,
+    "inventory": [
+      {
+        "count": 288,
+        "unique": 288
+      },
+      {
+        "count": 248,
+        "unique": 248
+      },
+      {
+        "count": 287,
+        "unique": 287
+      },
+      {
+        "count": 54,
+        "unique": 54
+      },
+      {
+        "count": 50,
+        "unique": 50
+      },
+      {
+        "count": 32,
+        "unique": 32
+      },
+      {
+        "count": 32,
+        "unique": 32
+      },
+      {
+        "count": 35,
+        "unique": 35
+      },
+      {
+        "count": 12,
+        "unique": 12
+      }
+    ]
+  },
+  "unconnected": [
+    "shops",
+    "works",
+    "privateSchool"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "version": "0.9",
+  "sourceBlob": "ea51fd17793e424a497550acbc335427126e7511",
+  "method": "JavaScript execution with mocked DOM and storage; direct weekly progression",
+  "rules": 2087,
+  "uniqueIds": 2087,
+  "trialCount": 10,
+  "finalWeek": 155,
+  "graduated": 8,
+  "graduationDelayed": 2,
+  "weeklyMax": [
+    5,
+    7,
+    6,
+    7,
+    6,
+    8,
+    7,
+    8,
+    7,
+    7
+  ],
+  "errors": 0,
+  "newNames": 200,
+  "duplicateNewNames": 0,
+  "uniquePublicHandles": 40,
+  "saveKeyUnchanged": true,
+  "limitations": [
+    "Real browser, old-save runtime migration, speed and skip UI not independently retested",
+    "Name ledger CSV covers new authored names, not all legacy names",
+    "All 30 new event occurrences not independently verified"
+  ]
+}

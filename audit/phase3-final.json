@@ -1,0 +1,134 @@
+{
+  "a": {
+    "saved": true,
+    "name": "佐藤 海斗",
+    "school": "国立千草情報高等学校"
+  },
+  "b": {
+    "loaded": {
+      "name": "佐藤 海斗",
+      "school": "国立千草情報高等学校",
+      "area": {
+        "version": 2,
+        "town": "稲野",
+        "region": "離島",
+        "mode": "自転車",
+        "minutes": 44,
+        "fare": 0,
+        "facilities": [
+          {
+            "kind": "自宅",
+            "name": "稲野住宅地区",
+            "minutes": 0,
+            "x": 0,
+            "y": 0,
+            "distance": 0
+          },
+          {
+            "kind": "学校",
+            "name": "国立千草情報高等学校",
+            "minutes": 44,
+            "x": -4557,
+            "y": 7528,
+            "distance": 8800
+          },
+          {
+            "kind": "コンビニ",
+            "name": "ポッケマート",
+            "minutes": 13,
+            "x": -832,
+            "y": 242,
+            "distance": 866
+          },
+          {
+            "kind": "飲食店",
+            "name": "珈琲余韻",
+            "minutes": 14,
+            "x": 832,
+            "y": -423,
+            "distance": 933
+          },
+          {
+            "kind": "公園",
+            "name": "稲野中央公園",
+            "minutes": 15,
+            "x": 1000,
+            "y": 20,
+            "distance": 1000
+          },
+          {
+            "kind": "図書館",
+            "name": "稲野図書館",
+            "minutes": 35,
+            "x": -215,
+            "y": 2323,
+            "distance": 2333
+          }
+        ],
+        "route": [
+          {
+            "from": "稲野住宅地区",
+            "to": "国立千草情報高等学校",
+            "mode": "自転車",
+            "minutes": 44
+          }
+        ]
+      }
+    },
+    "results": [
+      {
+        "max": 10,
+        "week": 155,
+        "end": "卒業",
+        "stable": true,
+        "mode": "電車",
+        "routeOK": true,
+        "coords": true
+      },
+      {
+        "max": 10,
+        "week": 155,
+        "end": "卒業",
+        "stable": true,
+        "mode": "バス",
+        "routeOK": true,
+        "coords": true
+      },
+      {
+        "max": 10,
+        "week": 155,
+        "end": "卒業",
+        "stable": true,
+        "mode": "自転車",
+        "routeOK": true,
+        "coords": true
+      },
+      {
+        "max": 10,
+        "week": 155,
+        "end": "卒業",
+        "stable": true,
+        "mode": "自転車",
+        "routeOK": true,
+        "coords": true
+      },
+      {
+        "max": 10,
+        "week": 155,
+        "end": "卒業",
+        "stable": true,
+        "mode": "バス",
+        "routeOK": true,
+        "coords": true
+      }
+    ],
+    "rules": 2057,
+    "saved": true
+  },
+  "alerts": [],
+  "limitations": [
+    "schematic straight-line coordinates",
+    "no actual browser test",
+    "fare not deducted"
+  ]
+}
